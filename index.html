@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オリオン座 自由研究ラボ｜きょり・おおきさ・神話・模型づくり</title>
+<style>
+  :root {
+    --bg-deep: #070f23;
+    --bg-mid: #0e1c3f;
+    --bg-card: rgba(15, 29, 62, 0.94);
+    --bg-card-soft: rgba(24, 44, 90, 0.78);
+    --bg-inset: rgba(7, 16, 38, 0.72);
+    --border-soft: rgba(154, 198, 255, 0.25);
+    --border-bright: rgba(105, 218, 255, 0.62);
+    --text-main: #f5f9ff;
+    --text-sub: #c6dcff;
+    --text-muted: #98b8e8;
+    --accent-yellow: #ffd859;
+    --accent-cyan: #5ce1ff;
+    --accent-green: #69f0ae;
+    --accent-orange: #ff9c66;
+    --accent-pink: #ff8bc0;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-pill: 999px;
+    --shadow-card: 0 14px 36px rgba(0, 6, 24, 0.48);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDGothic", "Yu Gothic UI", "Meiryo", sans-serif;
+    color: var(--text-main);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(65, 118, 224, 0.28), transparent 42%),
+      radial-gradient(circle at 86% 85%, rgba(132, 76, 214, 0.22), transparent 45%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #09132b 100%);
+    background-attachment: fixed;
+  }
+
+  ruby {
+    ruby-align: center;
+  }
+
+  rt {
+    font-size: 0.56em;
+    font-weight: 700;
+    color: #b8dcff;
+    letter-spacing: 0.02em;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 2px;
+  }
+
+  .app-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .title-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .title-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #274b99, #152b5e);
+    border: 2px solid rgba(255, 216, 89, 0.6);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: clamp(1.22rem, 2.7vw, 1.72rem);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+
+  .app-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    line-height: 1.65;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 216, 89, 0.14);
+    border: 2px solid rgba(255, 216, 89, 0.45);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #ffe999;
+    transition: all 0.25s ease;
+  }
+
+  .progress-pill.complete {
+    background: linear-gradient(135deg, rgba(255, 216, 89, 0.34), rgba(105, 240, 174, 0.26));
+    border-color: var(--accent-yellow);
+    color: #fff6c9;
+    box-shadow: 0 0 20px rgba(255, 216, 89, 0.32);
+  }
+
+  .help-btn {
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(92, 225, 255, 0.16);
+    border: 2px solid rgba(92, 225, 255, 0.5);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #d6f7ff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .help-btn:hover {
+    background: rgba(92, 225, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Complete Banner */
+  .complete-banner {
+    display: none;
+    margin-bottom: 14px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 216, 89, 0.24), rgba(105, 240, 174, 0.2));
+    border: 2px solid var(--accent-yellow);
+    color: #fff8d6;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .complete-banner.show {
+    display: block;
+    animation: popIn 0.35s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* 5-Tab Main Navigation (4 Kid Tabs + 1 Adult Reference Tab) */
+  .main-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(150px, 0.85fr);
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 8px;
+    border-radius: 24px;
+    background: rgba(8, 17, 40, 0.85);
+    border: 2px solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+  }
+
+  .main-tab-btn.adult-tab {
+    border: 1.5px dashed rgba(154, 198, 255, 0.32);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .main-tab-btn.adult-tab .tab-step {
+    color: #c8b6ff;
+  }
+
+  .main-tab-btn.adult-tab.active {
+    border-style: solid;
+    border-color: #c8b6ff;
+    background: linear-gradient(135deg, #5b4bdb, #3b3b98);
+    box-shadow: 0 6px 18px rgba(91, 75, 219, 0.45);
+  }
+
+  .main-tab-btn {
+    min-height: 60px;
+    padding: 10px 12px;
+    border-radius: 17px;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: clamp(0.88rem, 1.55vw, 1.02rem);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.45;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .main-tab-btn .tab-emoji {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .main-tab-btn .tab-step {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #9beeff;
+    opacity: 0.9;
+  }
+
+  .main-tab-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .main-tab-btn.active {
+    background: linear-gradient(135deg, #2596ff, #1d5fe0);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(29, 114, 240, 0.45);
+  }
+
+  .main-tab-btn.active .tab-step {
+    color: #ffe999;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Generic Cards & Section Titles */
+  .card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-pad {
+    padding: 18px 20px;
+  }
+
+  .section-heading {
+    margin: 0 0 8px;
+    font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .section-lead {
+    margin: 0 0 14px;
+    font-size: 0.94rem;
+    color: var(--text-sub);
+    line-height: 1.75;
+  }
+
+  /* Parent Tip Accordion */
+  details.parent-tip {
+    border-radius: 15px;
+    background: rgba(105, 240, 174, 0.09);
+    border: 1.5px solid rgba(105, 240, 174, 0.36);
+    overflow: hidden;
+  }
+
+  details.parent-tip summary {
+    padding: 11px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #a9ffd4;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 46px;
+  }
+
+  details.parent-tip summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.parent-tip summary::after {
+    content: "ひらく ▼";
+    font-size: 0.78rem;
+    color: #8df5c3;
+    flex-shrink: 0;
+  }
+
+  details.parent-tip[open] summary::after {
+    content: "とじる ▲";
+  }
+
+  .parent-tip-body {
+    padding: 0 14px 13px;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #e3fff1;
+    border-top: 1px solid rgba(105, 240, 174, 0.2);
+    padding-top: 10px;
+  }
+
+  /* ===== TAB 1: STARS & DISTANCE ===== */
+  .view-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .view-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1 1 390px;
+    background: rgba(8, 17, 40, 0.85);
+    padding: 6px;
+    border-radius: 20px;
+    border: 2px solid var(--border-soft);
+  }
+
+  .view-switch-btn {
+    min-height: 54px;
+    padding: 8px 14px;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: clamp(0.92rem, 1.8vw, 1.04rem);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+  }
+
+  .view-switch-btn .vs-sub {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.88;
+  }
+
+  .view-switch-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .view-switch-btn.active {
+    background: linear-gradient(135deg, #2298ff, #1f6feb);
+    color: #ffffff;
+    box-shadow: 0 5px 16px rgba(31, 128, 255, 0.45);
+  }
+
+  .view-switch-btn.active.side-style {
+    background: linear-gradient(135deg, #00b894, #0984e3);
+    box-shadow: 0 5px 16px rgba(0, 184, 148, 0.42);
+  }
+
+  .preset-btn {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(154, 198, 255, 0.25);
+    color: var(--text-sub);
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+
+  .preset-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .preset-btn.active {
+    background: linear-gradient(135deg, #2298ff, #1f6feb);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(31, 128, 255, 0.4);
+  }
+
+  .angle-range {
+    flex: 1;
+    accent-color: #ffd859;
+    height: 8px;
+    cursor: pointer;
+  }
+
+  .angle-val {
+    min-width: 44px;
+    text-align: right;
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--accent-yellow);
+  }
+
+  .overlay-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .toggle-btn {
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid var(--border-soft);
+    color: var(--text-sub);
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+  }
+
+  .toggle-btn.is-on {
+    background: rgba(145, 198, 255, 0.18);
+    border-color: rgba(145, 198, 255, 0.62);
+    color: #ffffff;
+  }
+
+  .action-btn {
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 216, 89, 0.18);
+    border: 2px solid rgba(255, 216, 89, 0.6);
+    color: #fff3bf;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .action-btn:hover {
+    background: rgba(255, 216, 89, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(340px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Sky Stage */
+  .stage-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-banner {
+    padding: 12px 16px;
+    background: rgba(8, 17, 40, 0.78);
+    border-bottom: 1px solid rgba(154, 198, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stage-caption {
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.65;
+    color: #eef6ff;
+  }
+
+  .stage-reaction-badge {
+    font-size: 0.86rem;
+    font-weight: 900;
+    padding: 5px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 216, 89, 0.18);
+    border: 1.5px solid rgba(255, 216, 89, 0.6);
+    color: #ffe999;
+    white-space: nowrap;
+  }
+
+  .sky-wrap {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 45%, #122452 0%, #09132c 68%, #050b1b 100%);
+  }
+
+  #skySvg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .star-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .star-node:focus .focus-ring {
+    opacity: 1;
+  }
+
+  .star-hit {
+    fill: transparent;
+  }
+
+  .star-node:hover .star-halo {
+    opacity: 0.95;
+  }
+
+  @keyframes pulseRing {
+    0% { transform: scale(0.92); opacity: 0.95; }
+    50% { transform: scale(1.13); opacity: 0.45; }
+    100% { transform: scale(0.92); opacity: 0.95; }
+  }
+
+  .selected-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 1.9s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.95; }
+  }
+
+  .bg-twinkle {
+    animation: twinkle var(--dur, 4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .stage-footer-note {
+    padding: 9px 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(6, 13, 30, 0.72);
+    border-top: 1px solid rgba(154, 198, 255, 0.14);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Info Card */
+  .info-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .star-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(154, 198, 255, 0.2);
+  }
+
+  .star-orb-wrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(8, 17, 40, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .star-orb {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+
+  .star-title-group {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .star-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .badge-rank {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 216, 89, 0.2);
+    border: 1px solid rgba(255, 216, 89, 0.65);
+    color: #ffe999;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .badge-part {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(92, 225, 255, 0.16);
+    border: 1px solid rgba(92, 225, 255, 0.45);
+    color: #bdf4ff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .badge-type {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 139, 192, 0.16);
+    border: 1px solid rgba(255, 139, 192, 0.45);
+    color: #ffcbe3;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .star-name {
+    margin: 0;
+    font-size: clamp(1.32rem, 2.4vw, 1.65rem);
+    line-height: 1.3;
+  }
+
+  .star-meaning {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: #d6e9ff;
+    line-height: 1.55;
+  }
+
+  /* 4-Metric Mini Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .metric-tile {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--bg-card-soft);
+    border: 1.5px solid rgba(154, 198, 255, 0.2);
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #b7d7ff;
+    line-height: 1.55;
+    margin-bottom: 3px;
+  }
+
+  .metric-val {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  .metric-val.highlight-yellow {
+    color: var(--accent-yellow);
+    font-size: 1.32rem;
+  }
+
+  .metric-val.highlight-orange {
+    color: var(--accent-orange);
+  }
+
+  .metric-val.highlight-cyan {
+    color: var(--accent-cyan);
+  }
+
+  .metric-sub {
+    margin-top: 3px;
+    font-size: 0.76rem;
+    color: #b6d2fa;
+    line-height: 1.45;
+  }
+
+  /* 1 ly = 1 cm Model Box */
+  .model-box {
+    border-radius: var(--radius-md);
+    padding: 14px;
+    background: linear-gradient(155deg, rgba(25, 58, 108, 0.9), rgba(16, 39, 76, 0.94));
+    border: 1.5px solid rgba(92, 225, 255, 0.45);
+  }
+
+  .model-head {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #d2eeff;
+    line-height: 1.65;
+    margin-bottom: 4px;
+  }
+
+  .stat-value-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stat-big {
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    font-weight: 900;
+    color: var(--accent-cyan);
+    line-height: 1.15;
+  }
+
+  .stat-unit {
+    font-size: 1.02rem;
+    font-weight: 800;
+  }
+
+  .stat-meter {
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.13);
+    color: #e7f8ff;
+  }
+
+  .diy-quick-badge {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 10px;
+    background: rgba(105, 240, 174, 0.15);
+    border: 1px solid rgba(105, 240, 174, 0.42);
+    color: #c2ffe0;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .analogy-row {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: var(--bg-inset);
+    border: 1px solid rgba(154, 198, 255, 0.22);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .analogy-art {
+    width: 66px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+  }
+
+  .analogy-text {
+    font-size: 0.93rem;
+    font-weight: 800;
+    line-height: 1.5;
+    color: #fff5c4;
+  }
+
+  .analogy-ratio {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #a9d6ff;
+  }
+
+  .gauge-block {
+    margin-top: 10px;
+  }
+
+  .gauge-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #b7d7ff;
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+
+  .gauge-track {
+    height: 15px;
+    border-radius: var(--radius-pill);
+    background: rgba(6, 14, 34, 0.88);
+    border: 1px solid rgba(154, 198, 255, 0.3);
+    overflow: hidden;
+  }
+
+  .gauge-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #38bdf8, #ffd859);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 14px;
+  }
+
+  .trivia-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #e8f2ff;
+  }
+
+  .trivia-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-yellow);
+    margin-bottom: 3px;
+  }
+
+  /* Bottom Star Picker */
+  .picker-section {
+    margin-top: 16px;
+    padding: 14px 16px;
+  }
+
+  .picker-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+
+  .picker-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  .star-chips {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .star-chip {
+    min-height: 76px;
+    padding: 9px 7px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(154, 198, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .star-chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .star-chip.active {
+    background: rgba(34, 152, 255, 0.28);
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 18px rgba(255, 216, 89, 0.28);
+  }
+
+  .chip-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chip-rank {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 216, 89, 0.22);
+    color: #ffe999;
+    font-size: 0.78rem;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+  }
+
+  .chip-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .chip-name {
+    font-size: 0.83rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .chip-dist {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #b7dbff;
+  }
+
+  .chip-check {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    font-size: 0.74rem;
+    color: var(--accent-green);
+    opacity: 0;
+  }
+
+  .star-chip.visited .chip-check {
+    opacity: 1;
+  }
+
+  /* Size Comparison Panel */
+  .size-compare-section {
+    margin-top: 16px;
+    padding: 18px;
+  }
+
+  .size-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .size-mode-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .size-svg-wrap {
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 50% 60%, #132550 0%, #071026 100%);
+    border: 1.5px solid rgba(154, 198, 255, 0.22);
+    overflow: hidden;
+  }
+
+  #sizeSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .size-note-bar {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #d6e9ff;
+    line-height: 1.75;
+    padding: 10px 14px;
+    border-radius: 13px;
+    background: var(--bg-inset);
+    border: 1px solid rgba(154, 198, 255, 0.18);
+  }
+
+  /* ===== TAB 2: MYTHOLOGY & SECRETS ===== */
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .story-hero {
+    grid-column: 1 / -1;
+    padding: 20px;
+  }
+
+  .myth-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+  }
+
+  .myth-step-card {
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--bg-card-soft);
+    border: 1.5px solid rgba(154, 198, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .myth-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: var(--accent-yellow);
+  }
+
+  .myth-art {
+    height: 76px;
+    border-radius: 12px;
+    background: var(--bg-inset);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+  }
+
+  .myth-text {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: #eef5ff;
+  }
+
+  .fact-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fact-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(92, 225, 255, 0.15);
+    border: 1px solid rgba(92, 225, 255, 0.45);
+    color: #bdf4ff;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .fact-card h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: var(--accent-yellow);
+  }
+
+  .fact-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: #e9f3ff;
+  }
+
+  .temp-scale {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .temp-item {
+    padding: 10px 8px;
+    border-radius: 13px;
+    text-align: center;
+    background: var(--bg-inset);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .temp-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin: 0 auto 6px;
+  }
+
+  /* ===== TAB 3: DIY MODEL MAKER ===== */
+  .model-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .scale-picker {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .scale-btn {
+    min-height: 70px;
+    padding: 10px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(154, 198, 255, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-align: center;
+    transition: all 0.18s ease;
+  }
+
+  .scale-btn strong {
+    font-size: 0.95rem;
+    color: #ffffff;
+  }
+
+  .scale-btn span {
+    font-size: 0.76rem;
+    color: #b7d7ff;
+  }
+
+  .scale-btn.active {
+    background: linear-gradient(135deg, rgba(0, 184, 148, 0.34), rgba(9, 132, 227, 0.36));
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 18px rgba(255, 216, 89, 0.25);
+  }
+
+  .custom-scale-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-inset);
+    border: 1px solid rgba(154, 198, 255, 0.24);
+    margin-bottom: 14px;
+  }
+
+  .custom-scale-row label {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #d7eeff;
+  }
+
+  .wire-table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(154, 198, 255, 0.22);
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: rgba(8, 17, 40, 0.7);
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(154, 198, 255, 0.15);
+    line-height: 1.55;
+  }
+
+  .data-table th {
+    background: rgba(27, 52, 104, 0.85);
+    color: #d6ecff;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data-table tr:hover td {
+    background: rgba(92, 225, 255, 0.08);
+  }
+
+  .wire-cm-highlight {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--accent-yellow);
+    white-space: nowrap;
+  }
+
+  .bead-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.1);
+    color: #eef7ff;
+    line-height: 1.4;
+  }
+
+  .blueprint-wrap {
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 50% 45%, #122452 0%, #071026 100%);
+    border: 1.5px solid rgba(154, 198, 255, 0.25);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  #blueprintSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .craft-tips-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .craft-tips-list li {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-card-soft);
+    border: 1px solid rgba(154, 198, 255, 0.2);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  /* ===== TAB 4: NOTEBOOK SUMMARY ===== */
+  .sort-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .sort-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .note-prompts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .note-prompt-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .note-prompt-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--accent-yellow);
+  }
+
+  .note-prompt-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #e8f3ff;
+  }
+
+  .note-prompt-card li {
+    margin-bottom: 6px;
+  }
+
+  /* ===== TAB 5: SOURCES & FACT CHECK (ADULT) ===== */
+  .ref-note-box {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(155, 130, 255, 0.1);
+    border: 1.5px solid rgba(180, 160, 255, 0.35);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #e9e4ff;
+    margin-bottom: 16px;
+  }
+
+  .ref-list {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    font-size: 0.86rem;
+    line-height: 1.8;
+    color: #d6e6ff;
+  }
+
+  .ref-list li {
+    margin-bottom: 6px;
+  }
+
+  .ref-list a {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+
+  .ref-list a:hover {
+    color: #ffd859;
+  }
+
+  .cite-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(155, 130, 255, 0.2);
+    color: #dfd5ff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 22, 0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #12234d;
+    border: 2px solid rgba(92, 225, 255, 0.55);
+    border-radius: 24px;
+    padding: 22px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-title {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--accent-yellow);
+  }
+
+  .modal-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #eef5ff;
+  }
+
+  .modal-body p {
+    margin: 0 0 10px;
+  }
+
+  .modal-highlight {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(92, 225, 255, 0.14);
+    border: 1px solid rgba(92, 225, 255, 0.42);
+    font-weight: 700;
+    margin: 10px 0 14px;
+  }
+
+  .modal-close {
+    margin-top: 10px;
+    width: 100%;
+    min-height: 52px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #2298ff, #1f6feb);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .main-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .main-grid,
+    .model-layout,
+    .story-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .myth-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .note-prompts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .star-chips {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app-shell {
+      padding: 12px 10px 32px;
+    }
+
+    .main-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      padding: 6px;
+    }
+
+    .main-tab-btn.adult-tab {
+      grid-column: 1 / -1;
+      min-height: 48px;
+      justify-content: center;
+    }
+
+    .main-tab-btn {
+      min-height: 56px;
+      padding: 8px 10px;
+      justify-content: flex-start;
+    }
+
+    .view-switch-btn {
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+      padding: 8px 8px;
+    }
+
+    .overlay-toggles {
+      width: 100%;
+    }
+
+    .toggle-btn, .action-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .star-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .star-chip {
+      min-height: 66px;
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 9px 11px;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .chip-text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .myth-steps,
+    .scale-picker {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="title-block">
+        <div class="title-badge" aria-hidden="true">🔭</div>
+        <div>
+          <h1 class="app-title">
+            オリオン<ruby>座<rt>ざ</rt></ruby> <ruby>自由研究<rt>じゆうけんきゅう</rt></ruby>ラボ
+          </h1>
+          <p class="app-subtitle">
+            ほしの <ruby>距離<rt>きょり</rt></ruby>・おおきさ・<ruby>神話<rt>しんわ</rt></ruby>・<ruby>模型<rt>もけい</rt></ruby>づくり まで ぜんぶ しらべよう！
+          </p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="progressPill" class="progress-pill" aria-live="polite">
+          ⭐ しらべた ほし：<span id="visitedCount">1</span> / 7
+        </div>
+        <button type="button" id="helpBtn" class="help-btn">
+          ❓ <ruby>光年<rt>こうねん</rt></ruby>・<ruby>等級<rt>とうきゅう</rt></ruby>って なに？
+        </button>
+      </div>
+    </header>
+
+    <!-- Complete Banner -->
+    <div id="completeBanner" class="complete-banner" role="status">
+      🎉 すごい！ オリオン<ruby>座<rt>ざ</rt></ruby>の 7つの ほしを ぜんぶ しらべたね！ きみは もう「オリオンざ はかせ」だよ！
+    </div>
+
+    <!-- 4 Main Navigation Tabs (Mapped to Handwritten Study Plan ① ② ③) -->
+    <nav class="main-tabs" role="tablist" aria-label="じゆうけんきゅう の メニュー">
+      <button type="button" class="main-tab-btn active" role="tab" aria-selected="true" data-tab="stars">
+        <span class="tab-emoji" aria-hidden="true">🌌</span>
+        <span>
+          <span class="tab-step">① しらべよう</span>
+          ほしと <ruby>距離<rt>きょり</rt></ruby>・おおきさ
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="story">
+        <span class="tab-emoji" aria-hidden="true">📖</span>
+        <span>
+          <span class="tab-step">① しらべよう</span>
+          オリオン<ruby>座<rt>ざ</rt></ruby>の ひみつ
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="model">
+        <span class="tab-emoji" aria-hidden="true">🛠️</span>
+        <span>
+          <span class="tab-step">② つくろう</span>
+          <ruby>模型<rt>もけい</rt></ruby>づくり
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn" role="tab" aria-selected="false" data-tab="notes">
+        <span class="tab-emoji" aria-hidden="true">📝</span>
+        <span>
+          <span class="tab-step">③ まとめよう</span>
+          ノート<ruby>一覧表<rt>いちらんひょう</rt></ruby>
+        </span>
+      </button>
+      <button type="button" class="main-tab-btn adult-tab" role="tab" aria-selected="false" data-tab="sources">
+        <span class="tab-emoji" aria-hidden="true">📚</span>
+        <span>
+          <span class="tab-step">おとな用</span>
+          出典・データ
+        </span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: STARS & DISTANCE ==================== -->
+    <section id="panel-stars" class="tab-panel active" role="tabpanel">
+      <!-- Clean 2-View Switcher & Overlay Controls -->
+      <div class="view-toolbar">
+        <div class="view-switcher" role="group" aria-label="みる むきの きりかえ">
+          <button type="button" id="btnFront" class="view-switch-btn active" aria-pressed="true">
+            <span style="font-size:1.3rem;" aria-hidden="true">🌌</span>
+            <span>
+              まえから みる
+              <span class="vs-sub"><ruby>夜空<rt>よぞら</rt></ruby>の すがた</span>
+            </span>
+          </button>
+          <button type="button" id="btnSide" class="view-switch-btn" aria-pressed="false">
+            <span style="font-size:1.3rem;" aria-hidden="true">🚀</span>
+            <span>
+              よこから みる
+              <span class="vs-sub">おくゆき・とおさの <ruby>順番<rt>じゅんばん</rt></ruby></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="overlay-toggles">
+          <button type="button" id="btnHunter" class="toggle-btn is-on" aria-pressed="true">
+            🛡️ オリオンの<ruby>絵<rt>え</rt></ruby> ON
+          </button>
+          <button type="button" id="btnLines" class="toggle-btn is-on" aria-pressed="true">
+            〰️ <ruby>星座線<rt>せいざせん</rt></ruby> ON
+          </button>
+          <button type="button" id="btnOrderWalk" class="action-btn">
+            👉 ちかい<ruby>順<rt>じゅん</rt></ruby>に みる
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage + Detail Grid -->
+      <div class="main-grid">
+        <!-- Interactive SVG Sky / Side View -->
+        <div class="card stage-card">
+          <div class="stage-banner">
+            <div id="stageCaption" class="stage-caption">
+              <ruby>地球<rt>ちきゅう</rt></ruby>から まえを <ruby>見<rt>み</rt></ruby>た すがただよ！ ほしを タップして しらべよう。
+            </div>
+            <span id="stageReaction" class="stage-reaction-badge">👀 「オリオンざ だ！」</span>
+          </div>
+
+          <div class="sky-wrap">
+            <svg id="skySvg" viewBox="0 0 800 540" role="img" aria-label="オリオンざの ほしの いちと おくゆき">
+              <defs>
+                <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff7ab6" stop-opacity="0.38"/>
+                  <stop offset="48%" stop-color="#6b8cff" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#6b8cff" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="earthGrad" cx="35%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#7ce8ff"/>
+                  <stop offset="55%" stop-color="#1c7ed6"/>
+                  <stop offset="100%" stop-color="#0b3b7c"/>
+                </radialGradient>
+                <filter id="starBlur" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="5.5"/>
+                </filter>
+              </defs>
+
+              <!-- Background Stars -->
+              <g id="bgStarsLayer"></g>
+
+              <!-- Hunter Orion Illustration Overlay (Front View - Like Transparent Underlay!) -->
+              <g id="hunterArtLayer" opacity="0.52" pointer-events="none">
+                <!-- Head (Meissa area) -->
+                <circle cx="404" cy="70" r="26" fill="rgba(120, 185, 255, 0.12)" stroke="#7cc6ff" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="395" cy="66" r="2.5" fill="#bfe4ff"/>
+                <circle cx="412" cy="66" r="2.5" fill="#bfe4ff"/>
+                <path d="M396 78 Q404 84 412 78" fill="none" stroke="#bfe4ff" stroke-width="2" stroke-linecap="round"/>
+                <!-- Raised Right Arm & Club (Left side from viewer) -->
+                <path d="M235 108 L178 72 L152 38" fill="none" stroke="#ffd885" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <path d="M138 20 C145 14, 165 24, 168 38 C160 44, 146 42, 138 20 Z" fill="rgba(255, 216, 89, 0.24)" stroke="#ffd859" stroke-width="2"/>
+                <text x="112" y="34" fill="#ffe69b" font-size="12" font-weight="800">こんぼう</text>
+                <!-- Left Arm & Lion-Skin Shield (Right side from viewer) -->
+                <path d="M565 130 L640 165" fill="none" stroke="#7cc6ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <path d="M648 92 C682 125, 686 218, 650 264 C634 222, 634 142, 648 92 Z" fill="rgba(92, 225, 255, 0.14)" stroke="#5ce1ff" stroke-width="2.2"/>
+                <text x="692" y="182" fill="#9beeff" font-size="12" font-weight="800">たて</text>
+                <!-- Torso & Tunic -->
+                <path d="M235 108 Q400 84 565 130 L480 250 L320 290 Z" fill="rgba(92, 175, 255, 0.08)"/>
+                <!-- Belt Band -->
+                <path d="M312 293 L488 247" fill="none" stroke="#ffd859" stroke-width="8" stroke-linecap="round" opacity="0.22"/>
+                <!-- Hanging Sword & Orion Nebula -->
+                <path d="M385 278 L380 392" fill="none" stroke="#ff9ed2" stroke-width="3" stroke-dasharray="4 4"/>
+                <text x="412" y="366" fill="#ffc4e6" font-size="11.5" font-weight="800">つるぎ</text>
+                <!-- Legs -->
+                <path d="M320 290 L268 445 L245 488" fill="none" stroke="#7cc6ff" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <path d="M480 250 L552 428 L576 476" fill="none" stroke="#7cc6ff" stroke-width="2.5" stroke-dasharray="5 4"/>
+              </g>
+
+              <!-- Orion Nebula M42 -->
+              <g id="frontExtrasLayer" pointer-events="none">
+                <ellipse cx="384" cy="356" rx="52" ry="34" fill="url(#nebulaGlow)"/>
+                <text x="384" y="405" text-anchor="middle" fill="#c3b7ff" font-size="11.5" font-weight="700" opacity="0.82">オリオンだいせいうん</text>
+              </g>
+
+              <!-- Side View Extras -->
+              <g id="sideExtrasLayer" opacity="0" pointer-events="none">
+                <rect x="132" y="15" width="540" height="35" rx="17.5" fill="rgba(7, 17, 42, 0.84)" stroke="rgba(92, 225, 255, 0.45)" stroke-width="1.5"/>
+                <text x="402" y="37" text-anchor="middle" fill="#bdf4ff" font-size="14.5" font-weight="800">
+                  ← ちきゅう に ちかい　　　みぎに いくほど とおい！ →
+                </text>
+
+                <g id="depthGridLines"></g>
+                <g id="sightRaysLayer"></g>
+                <g id="dropLinesLayer"></g>
+
+                <!-- Earth -->
+                <g id="earthGroup" transform="translate(62, 265)">
+                  <circle r="36" fill="rgba(92, 225, 255, 0.16)"/>
+                  <circle r="27" fill="url(#earthGrad)" stroke="#9beeff" stroke-width="2"/>
+                  <path d="M-14 -10 C-6 -16, 4 -12, 8 -5 C12 2, 4 10, -4 8 C-12 6, -18 -2, -14 -10 Z" fill="#52d681" opacity="0.9"/>
+                  <path d="M9 5 C15 4, 19 10, 14 16 C9 20, 4 14, 9 5 Z" fill="#52d681" opacity="0.88"/>
+                  <path d="M-19 8 C-14 7, -11 13, -14 18 C-18 19, -22 14, -19 8 Z" fill="#52d681" opacity="0.82"/>
+                  <rect x="-42" y="34" width="84" height="26" rx="13" fill="rgba(8, 22, 52, 0.92)" stroke="#5ce1ff" stroke-width="1.3"/>
+                  <text x="0" y="51" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">ちきゅう</text>
+                </g>
+
+                <!-- Bottom Scale Ruler -->
+                <g id="rulerGroup" transform="translate(0, 488)">
+                  <line x1="120" y1="0" x2="730" y2="0" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+                  <g id="rulerTicks"></g>
+                </g>
+              </g>
+
+              <!-- Constellation Lines -->
+              <g id="constellationLinesLayer"></g>
+
+              <!-- Active Golden Ray -->
+              <line id="activeRay" x1="89" y1="265" x2="288" y2="100" stroke="#ffd859" stroke-width="3" stroke-dasharray="7 5" opacity="0"/>
+
+              <!-- Stars -->
+              <g id="starsLayer"></g>
+            </svg>
+          </div>
+
+          <div class="stage-footer-note">
+            <span>👆 ほし や なまえ を タップして えらべるよ</span>
+            <span>※きょり・おおきさ は およその すうじ だよ</span>
+          </div>
+        </div>
+
+        <!-- Detailed Star Info Card -->
+        <aside class="card info-card" aria-live="polite" aria-label="えらんだ ほしの くわしい じょうほう">
+          <div class="star-header">
+            <div class="star-orb-wrap">
+              <div id="detailOrb" class="star-orb"></div>
+            </div>
+            <div class="star-title-group">
+              <div class="star-badges">
+                <span id="detailRank" class="badge-rank">ちかい順 2ばんめ</span>
+                <span id="detailPart" class="badge-part">ひだりうえ の かた</span>
+                <span id="detailType" class="badge-type">赤色超巨星</span>
+              </div>
+              <h2 id="detailName" class="star-name">ベテルギウス</h2>
+              <p id="detailMeaning" class="star-meaning"></p>
+            </div>
+          </div>
+
+          <!-- 4 Key Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <div class="metric-label">🌍 <ruby>地球<rt>ちきゅう</rt></ruby>からの <ruby>距離<rt>きょり</rt></ruby></div>
+              <div id="detailLy" class="metric-val highlight-yellow">やく 550 光年</div>
+              <div id="detailLySub" class="metric-sub">ひかりで 550ねん かかるよ</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">☀️ おおきさ（<ruby>太陽<rt>たいよう</rt></ruby>の <ruby>何倍<rt>なんばい</rt></ruby>）</div>
+              <div id="detailSize" class="metric-val highlight-orange">やく 760倍</div>
+              <div id="detailSizeSub" class="metric-sub">太陽の 700〜1,000ばい（No.1!）</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">🌡️ <ruby>表面<rt>ひょうめん</rt></ruby>の <ruby>温度<rt>おんど</rt></ruby></div>
+              <div id="detailTemp" class="metric-val highlight-cyan">やく 3,300℃</div>
+              <div id="detailTempSub" class="metric-sub">あかい＝じつは ほかより ひくい温度</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-label">✨ あかるさ（<ruby>等級<rt>とうきゅう</rt></ruby>）</div>
+              <div id="detailMag" class="metric-val">1等星（0.0〜1.6）</div>
+              <div id="detailMagSub" class="metric-sub">すうじが ちいさいほど あかるい</div>
+            </div>
+          </div>
+
+          <!-- 1 Light-Year = 1 cm Model -->
+          <div class="model-box">
+            <div class="model-head">
+              📏 もし「1<ruby>光年<rt>こうねん</rt></ruby> ＝ 1cm」の <ruby>模型<rt>もけい</rt></ruby>に したら…
+            </div>
+            <div class="stat-value-row">
+              <span id="detailCm" class="stat-big">550</span>
+              <span class="stat-unit">cm</span>
+              <span id="detailMeter" class="stat-meter">（5m 50cm）</span>
+            </div>
+            <div id="detailDiyQuick" class="diy-quick-badge">
+              🛠️ こうさく用（100光年=1cm）なら 針金 5.5cm
+            </div>
+
+            <div class="analogy-row">
+              <div id="analogyArt" class="analogy-art" aria-hidden="true"></div>
+              <div>
+                <div id="analogyText" class="analogy-text"></div>
+                <span id="analogyRatio" class="analogy-ratio"></span>
+              </div>
+            </div>
+
+            <div class="gauge-block">
+              <div class="gauge-head">
+                <span>🌍 ちきゅう（0cm）</span>
+                <span>アルニラム（2,000cm）</span>
+              </div>
+              <div class="gauge-track">
+                <div id="detailGauge" class="gauge-fill" style="width: 27.5%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kid-friendly Trivia -->
+          <div class="trivia-box">
+            <div class="trivia-title">💡 この ほしの ひみつ</div>
+            <div id="detailTrivia"></div>
+          </div>
+
+          <!-- Parent Support Hint -->
+          <details class="parent-tip">
+            <summary>👨‍👩‍👧 おとなの <ruby>説明<rt>せつめい</rt></ruby>ヒント（子どもへの こえかけ）</summary>
+            <div id="detailParentTip" class="parent-tip-body"></div>
+          </details>
+        </aside>
+      </div>
+
+      <!-- Bottom Star Picker -->
+      <div class="card picker-section" aria-label="ほしを えらぶ ボタン">
+        <div class="picker-header">
+          <h3 class="picker-title">
+            🌟 7つの ほし（<ruby>地球<rt>ちきゅう</rt></ruby>に ちかい <ruby>順番<rt>じゅんばん</rt></ruby>：①ちかい → ⑦とおい）
+          </h3>
+          <span style="font-size:0.82rem; color:#9ec4f5; font-weight:700;">ここを おしても ほしを えらべるよ</span>
+        </div>
+        <div id="starChips" class="star-chips"></div>
+      </div>
+
+      <!-- Sun vs 7 Stars Size Comparison -->
+      <div class="card size-compare-section">
+        <div class="size-header-row">
+          <div>
+            <h3 class="section-heading" style="margin-bottom:2px;">
+              ☀️ <ruby>太陽<rt>たいよう</rt></ruby>と 7つの ほしの「おおきさくらべ」
+            </h3>
+            <p class="section-lead" style="margin-bottom:0;">
+              オリオン<ruby>座<rt>ざ</rt></ruby>の ほしは どれも <ruby>太陽<rt>たいよう</rt></ruby>より ずっと おおきいんだ！ ほしを おすと <ruby>上<rt>うえ</rt></ruby>のカードも かわるよ。
+            </p>
+          </div>
+          <div class="size-mode-btns" role="group" aria-label="おおきさくらべ の 表示きりかえ">
+            <button type="button" id="sizeModeAll" class="preset-btn active">🟠 ぜんぶ（ベテルギウス入り）</button>
+            <button type="button" id="sizeModeZoom" class="preset-btn">🔍 リゲル〜<ruby>太陽<rt>たいよう</rt></ruby>を アップ！</button>
+          </div>
+        </div>
+
+        <div class="size-svg-wrap">
+          <svg id="sizeSvg" viewBox="0 0 920 265" role="img" aria-label="たいようと オリオンざの 7つの ほしの おおきさくらべ"></svg>
+        </div>
+
+        <div id="sizeNoteBar" class="size-note-bar">
+          💡 <strong>びっくりポイント：</strong> <ruby>太陽<rt>たいよう</rt></ruby>の なかには <ruby>地球<rt>ちきゅう</rt></ruby>が <strong>やく130まんこ</strong> も はいるほど おおきいのに、ベテルギウスは その<ruby>太陽<rt>たいよう</rt></ruby>の <strong><ruby>直径<rt>ちょっけい</rt></ruby> やく700〜1,000<ruby>倍<rt>ばい</rt></ruby></strong>！ もし<ruby>太陽<rt>たいよう</rt></ruby>の ばしょに おくと、<ruby>地球<rt>ちきゅう</rt></ruby>も <ruby>火星<rt>かせい</rt></ruby>も <ruby>木星<rt>もくせい</rt></ruby>まで すっぽり のみこんで しまうよ！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WHY ORION & SECRETS ==================== -->
+    <section id="panel-story" class="tab-panel" role="tabpanel">
+      <div class="story-grid">
+        <!-- Why is it called Orion? -->
+        <article class="card story-hero">
+          <h2 class="section-heading">
+            🏹 なんで「オリオン<ruby>座<rt>ざ</rt></ruby>」って いうの？（ギリシャ<ruby>神話<rt>しんわ</rt></ruby>）
+          </h2>
+          <p class="section-lead">
+            むかし ギリシャの おはなしに でてくる、とっても つよい <strong><ruby>狩人<rt>かりうど</rt></ruby>「オリオン」</strong>の すがたが <ruby>夜空<rt>よぞら</rt></ruby>の ほしに なったから だよ！
+          </p>
+
+          <div class="myth-steps">
+            <div class="myth-step-card">
+              <span class="myth-num">おはなし ①</span>
+              <div class="myth-art" aria-hidden="true">🌊🏹</div>
+              <p class="myth-text">
+                オリオンは <ruby>海<rt>うみ</rt></ruby>の<ruby>神<rt>かみ</rt></ruby>さま「ポセイドン」の 子ども。せが たかくて、こんぼうと たてを もつ つよい <ruby>狩人<rt>かりうど</rt></ruby> だったよ。
+              </p>
+            </div>
+            <div class="myth-step-card">
+              <span class="myth-num">おはなし ②</span>
+              <div class="myth-art" aria-hidden="true">😤🦂</div>
+              <p class="myth-text">
+                「どんな けものでも たいじ できる！」と じまん した オリオン。それを きいた <ruby>神<rt>かみ</rt></ruby>さまが おこって、おおきな <strong>さそり</strong> を おくったんだ。
+              </p>
+            </div>
+            <div class="myth-step-card">
+              <span class="myth-num">おはなし ③</span>
+              <div class="myth-art" aria-hidden="true">✨🌌</div>
+              <p class="myth-text">
+                オリオンは さそりの どくばりに さされて しまったよ。かなしんだ <ruby>神<rt>かみ</rt></ruby>さまが、オリオンを そらに あげて <strong>オリオン<ruby>座<rt>ざ</rt></ruby></strong> に したんだよ。
+              </p>
+            </div>
+            <div class="myth-step-card">
+              <span class="myth-num">おはなし ④</span>
+              <div class="myth-art" aria-hidden="true">❄️↔️☀️</div>
+              <p class="myth-text">
+                いまでも さそりが にがて！ だから <strong><ruby>夏<rt>なつ</rt></ruby>に さそり<ruby>座<rt>ざ</rt></ruby>が でると、<ruby>冬<rt>ふゆ</rt></ruby>の オリオン<ruby>座<rt>ざ</rt></ruby>は にげて しずむ</strong>（いっしょに そらに でない）んだよ！
+              </p>
+            </div>
+          </div>
+
+          <details class="parent-tip">
+            <summary>👨‍👩‍👧 おとなの 説明ヒント（神話と季節のつながり）</summary>
+            <div class="parent-tip-body">
+              「オリオン座は冬の代表、さそり座は夏の代表」で、ちょうど地球をはさんで反対の方向にあるため、空で同時に見えることがありません。昔の人はその天文学の事実を「さそりから逃げている物語」として覚えやすく伝えました。自由研究のノートに書くととても印象的です！
+            </div>
+          </details>
+        </article>
+
+        <!-- Color & Temperature -->
+        <article class="card fact-card">
+          <span class="fact-pill">ひみつ ① いろ と おんど</span>
+          <h3>🔥 ほしの「<ruby>色<rt>いろ</rt></ruby>」で「あつさ（<ruby>温度<rt>おんど</rt></ruby>）」が わかる！</h3>
+          <p>
+            「あかい ほし のほうが あつそう！」と おもいがち だけど、じつは <strong>ぎゃく</strong> なんだ！ ガスコンロの 火と おなじで、<strong>あおじろい ほし のほうが ずっと あつい</strong> んだよ。
+          </p>
+          <div class="temp-scale">
+            <div class="temp-item">
+              <div class="temp-dot" style="background:#ff8a5b; box-shadow:0 0 12px #ff5226;"></div>
+              <strong>あかい ほし</strong><br>やく 3,300℃<br><span style="color:#ffd8a8;">ベテルギウス</span>
+            </div>
+            <div class="temp-item">
+              <div class="temp-dot" style="background:#ffe566; box-shadow:0 0 12px #f59f00;"></div>
+              <strong>きいろい ほし</strong><br>やく 5,500℃<br><span style="color:#fff3bf;"><ruby>太陽<rt>たいよう</rt></ruby></span>
+            </div>
+            <div class="temp-item">
+              <div class="temp-dot" style="background:#bfe8ff; box-shadow:0 0 12px #38bdf8;"></div>
+              <strong>あおじろい ほし</strong><br>12,000〜30,000℃<br><span style="color:#bdf4ff;">リゲル・みつぼし</span>
+            </div>
+          </div>
+          <details class="parent-tip">
+            <summary>👨‍👩‍👧 おとなの 説明ヒント</summary>
+            <div class="parent-tip-body">
+              オリオン座は「赤い1等星（ベテルギウス）」と「青白い1等星（リゲル）」が1つの星座の中に並んでいるので、冬の夜空で色のちがいを見比べるのに最高の教材です。
+            </div>
+          </details>
+        </article>
+
+        <!-- Japanese Old Name -->
+        <article class="card fact-card">
+          <span class="fact-pill">ひみつ ② にほん の むかしの なまえ</span>
+          <h3>🥁 むかしの <ruby>日本<rt>にほん</rt></ruby>では「つづみぼし」と よばれていた！</h3>
+          <p>
+            まんなかの「みつぼし」が キュッと ほそくなって、うえと したに 4つの ほしが ひろがる かたちが、<ruby>日本<rt>にほん</rt></ruby>の たいこ<strong>「<ruby>鼓<rt>つづみ</rt></ruby>（つづみ）」</strong>に そっくり だったから だよ！
+          </p>
+          <p>
+            ほかにも、まんなかの 3つの ほし は「みつぼし」「さんちょうぼし」と よばれて、むかしの 人が じかんや ほうがくを しる めじるしに していたんだ。
+          </p>
+          <details class="parent-tip">
+            <summary>👨‍👩‍👧 おとなの 説明ヒント</summary>
+            <div class="parent-tip-body">
+              「ギリシャでは狩人に見えたけど、日本では太鼓（つづみ）に見えたんだね！ もし自分で新しい名前をつけるなら何に見える？」と聞いてみると、ノートに自分なりの発見が書けます。
+            </div>
+          </details>
+        </article>
+
+        <!-- Orion Nebula & Horsehead -->
+        <article class="card fact-card">
+          <span class="fact-pill">ひみつ ③ ほしの ゆりかご</span>
+          <h3>👶 ほしの あかちゃんが うまれる「オリオン<ruby>大星雲<rt>だいせいうん</rt></ruby>」</h3>
+          <p>
+            「みつぼし」の すこし したに、ちいさな ほしが たてに 3つ ならぶ「<ruby>小三<rt>こみ</rt></ruby>つぼし（オリオンの つるぎ）」が あるよ。その まんなかが、もやっと ひかる <strong>オリオン<ruby>大星雲<rt>だいせいうん</rt></ruby>（M42）</strong> だよ！
+          </p>
+          <p>
+            <ruby>地球<rt>ちきゅう</rt></ruby>から やく <strong>1,350<ruby>光年<rt>こうねん</rt></ruby></strong> の ばしょに あって、ガスや ちりが あつまって <strong>あたらしい ほしが どんどん うまれている</strong> ところなんだ。アルニタクの ちかくには、うまの かお に にた <strong><ruby>馬頭星雲<rt>ばとうせいうん</rt></ruby></strong> も あるよ！
+          </p>
+        </article>
+
+        <!-- Winter Triangle & Observing -->
+        <article class="card fact-card">
+          <span class="fact-pill">ひみつ ④ そらでの みつけかた</span>
+          <h3>🔺 <ruby>冬<rt>ふゆ</rt></ruby>の<ruby>大三角<rt>だいさんかく</rt></ruby> と みつけかた</h3>
+          <p>
+            <strong>いつ・どこ？：</strong> 12<ruby>月<rt>がつ</rt></ruby>〜2<ruby>月<rt>がつ</rt></ruby>の よる 8<ruby>時<rt>じ</rt></ruby>ごろ、<strong><ruby>南<rt>みなみ</rt></ruby>の そら</strong>を みあげると、ななめに きれいに ならぶ「みつぼし」が すぐに みつかるよ！
+          </p>
+          <p>
+            <strong><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>大三角<rt>だいさんかく</rt></ruby>：</strong> オリオン<ruby>座<rt>ざ</rt></ruby>の <strong>ベテルギウス</strong> と、おおいぬ<ruby>座<rt>ざ</rt></ruby>の <strong>シリウス</strong>（よぞらで いちばん あかるい ほし！）、こいぬ<ruby>座<rt>ざ</rt></ruby>の <strong>プロキオン</strong> を むすぶと、おおきな <ruby>正三角形<rt>せいさんかっけい</rt></ruby> が できるよ！
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DIY MODEL MAKER ==================== -->
+    <section id="panel-model" class="tab-panel" role="tabpanel">
+      <div class="model-layout">
+        <!-- Left: Scale Calculator & Materials Recipe -->
+        <div class="card section-pad">
+          <h2 class="section-heading">
+            🛠️ ② <ruby>模型<rt>もけい</rt></ruby>づくり：<ruby>距離<rt>きょり</rt></ruby>（おくゆき）<ruby>計算機<rt>けいさんき</rt></ruby>
+          </h2>
+          <p class="section-lead">
+            「1<ruby>光年<rt>こうねん</rt></ruby>＝1cm」だと アルニラムが <strong>20m</strong> に なって おへやに はいらないよ！ <ruby>板<rt>いた</rt></ruby>の うえに つくれる <strong><ruby>縮尺<rt>しゅくしゃく</rt></ruby>（ちぢめる わりあい）</strong> を えらんでみよう。
+          </p>
+
+          <!-- Preset Scale Buttons -->
+          <div class="scale-picker" role="group" aria-label="もけいの しゅくしゃく">
+            <button type="button" class="scale-btn active" data-maxcm="20">
+              <strong>⭐ 100<ruby>光年<rt>こうねん</rt></ruby> ＝ 1cm</strong>
+              <span>おすすめ！ 最大 20cm</span>
+            </button>
+            <button type="button" class="scale-btn" data-maxcm="40">
+              <strong>📐 50<ruby>光年<rt>こうねん</rt></ruby> ＝ 1cm</strong>
+              <span>大きめ工作！ 最大 40cm</span>
+            </button>
+            <button type="button" class="scale-btn" data-maxcm="2000">
+              <strong>🏟️ 1<ruby>光年<rt>こうねん</rt></ruby> ＝ 1cm</strong>
+              <span>もしもの巨大！ 最大 20m</span>
+            </button>
+          </div>
+
+          <!-- Custom Max Wire Length Slider -->
+          <div class="custom-scale-row">
+            <label for="maxWireSlider">
+              🎛️ いちばん とおい アルニラム（おくゆき）を：
+            </label>
+            <input type="range" id="maxWireSlider" class="angle-range" min="10" max="40" step="2" value="20">
+            <span id="maxWireVal" class="angle-val" style="min-width:64px;">20 cm</span>
+          </div>
+
+          <div id="scaleSummaryText" style="margin-bottom:12px; padding:10px 14px; border-radius:13px; background:rgba(255,216,89,0.12); border:1px solid rgba(255,216,89,0.45); font-size:0.9rem; font-weight:700; color:#fff2b8;">
+            いまの <ruby>縮尺<rt>しゅくしゃく</rt></ruby>：<strong>100<ruby>光年<rt>こうねん</rt></ruby> ＝ 1 cm</strong>（<ruby>板<rt>いた</rt></ruby>に さすぶん ＋2cm は べつに ようい してね！）
+          </div>
+
+          <!-- Wire & Bead Table -->
+          <div class="wire-table-wrap">
+            <table class="data-table" aria-label="ほしごとの はりがね の ながさ と たま の めやす">
+              <thead>
+                <tr>
+                  <th>ほし（ちかい<ruby>順<rt>じゅん</rt></ruby>）</th>
+                  <th><ruby>距離<rt>きょり</rt></ruby></th>
+                  <th>おくゆき</th>
+                  <th>おすすめの たま</th>
+                </tr>
+              </thead>
+              <tbody id="wireTableBody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:14px;">
+            <details class="parent-tip" open>
+              <summary>👨‍👩‍👧 たま（ビー<ruby>玉<rt>だま</rt></ruby>・ビーズ・BB<ruby>弾<rt>だん</rt></ruby>）の えらびかた ヒント</summary>
+              <div class="parent-tip-body">
+                <strong>2つのえらび方</strong>があります。どちらにするか子どもと決めてノートに書くと、立派な考察になります！<br>
+                ① <strong>「夜空の明るさ（1等星・2等星）」</strong>でわける：ベテルギウス・リゲルを<strong>大きめビー玉</strong>、2等星を<strong>ビーズやBB弾</strong>にする。<br>
+                ② <strong>「ほんとうの星のサイズ」</strong>でわける：超巨大なベテルギウスだけ<strong>特大ビー玉（またはスーパーボール）</strong>、リゲル・アルニラムを中ビーズ、他を小ビーズ・BB弾にする！
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right: Blueprint Diagram & Craft Tips -->
+        <div class="card section-pad">
+          <h2 class="section-heading">
+            📐 よこから <ruby>見<rt>み</rt></ruby>た <ruby>模型<rt>もけい</rt></ruby>の イメージ<ruby>図<rt>ず</rt></ruby>
+          </h2>
+          <p class="section-lead">
+            <ruby>板<rt>いた</rt></ruby>（または 箱のふた）の うえに <ruby>針金<rt>はりがね</rt></ruby>を たてて、まえに <strong>とうめいの <ruby>下<rt>した</rt></ruby>じき</strong> を おいた イメージ だよ！
+          </p>
+
+          <div class="blueprint-wrap">
+            <svg id="blueprintSvg" viewBox="0 0 560 360" role="img" aria-label="いた と はりがね と とうめいの したじき の もけい せっけいず"></svg>
+          </div>
+
+          <h3 style="margin:0 0 10px; font-size:1rem; color:var(--accent-yellow);">
+            ✨ じっさいに つくるときの 3つの コツ
+          </h3>
+          <ul class="craft-tips-list">
+            <li>
+              <strong>コツ① <ruby>板<rt>いた</rt></ruby>の <ruby>置<rt>お</rt></ruby>きかた と おくゆき に ちゅうい！</strong><br>
+              ・<ruby>板<rt>いた</rt></ruby>を<strong>「した（土台）」</strong>に おくとき：まえの <ruby>下<rt>した</rt></ruby>じき から 表の<strong>「おくゆき(cm)」</strong>の いちに <ruby>針金<rt>はりがね</rt></ruby>を たてよう（たかさは 下じきの 絵に あわせるよ！）。<br>
+              ・<ruby>板<rt>いた</rt></ruby>を<strong>「うしろの カベ」</strong>に たてるとき：いちばん とおい アルニラムが みじかく、いちばん ちかい ベラトリックスが いちばん ながい <ruby>針金<rt>はりがね</rt></ruby> に なるよ！
+            </li>
+            <li>
+              <strong>コツ② 「のぞく ばしょ」を きめよう！</strong><br>
+              まえから みるときに 目のたかさが ずれると かたちが くずれるよ。ストローを 短くきった <strong>「のぞき<ruby>穴<rt>あな</rt></ruby>」</strong> を 1つ つくると、だれが みても バッチリ「オリオン<ruby>座<rt>ざ</rt></ruby>だ！」と かさなるよ！
+            </li>
+            <li>
+              <strong>コツ③ 「とうめいの <ruby>下<rt>した</rt></ruby>じき」に 絵をかいて 写真を とろう！</strong><br>
+              とうめいの <ruby>下<rt>した</rt></ruby>じき に ゆせいペンで オリオンの 絵 と <ruby>星座線<rt>せいざせん</rt></ruby> を かいて まえに たてよう。かんせいしたら <strong>「まえから」と「よこから」の 写真</strong> を 2まい ならべて ノートに はると さいこう だよ！
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: NOTEBOOK SUMMARY ==================== -->
+    <section id="panel-notes" class="tab-panel" role="tabpanel">
+      <div class="card section-pad">
+        <div class="sort-bar">
+          <div>
+            <h2 class="section-heading" style="margin-bottom:2px;">
+              📊 ③ ノートに うつせる！7つのほし かんぜん<ruby>一覧表<rt>いちらんひょう</rt></ruby>
+            </h2>
+            <p class="section-lead" style="margin-bottom:0;">
+              ならびかえボタンで「ちかい<ruby>順<rt>じゅん</rt></ruby>」「おおきい<ruby>順<rt>じゅん</rt></ruby>」「あかるい<ruby>順<rt>じゅん</rt></ruby>」を くらべて、すごい <ruby>発見<rt>はっけん</rt></ruby>を ノートに かこう！
+            </p>
+          </div>
+          <div class="sort-btns" role="group" aria-label="ひょう の ならびかえ">
+            <button type="button" class="preset-btn active" data-sort="distance">📏 ちかい<ruby>順<rt>じゅん</rt></ruby></button>
+            <button type="button" class="preset-btn" data-sort="size">☀️ おおきい<ruby>順<rt>じゅん</rt></ruby></button>
+            <button type="button" class="preset-btn" data-sort="bright">✨ あかるい<ruby>順<rt>じゅん</rt></ruby></button>
+          </div>
+        </div>
+
+        <div class="wire-table-wrap">
+          <table class="data-table" aria-label="オリオンざ 7つの ほし かんぜん いちらんひょう">
+            <thead>
+              <tr>
+                <th>なまえ（ばしょ）</th>
+                <th>なまえの <ruby>意味<rt>いみ</rt></ruby></th>
+                <th><ruby>距離<rt>きょり</rt></ruby>（<ruby>光年<rt>こうねん</rt></ruby>）</th>
+                <th>1<ruby>光年<rt>こうねん</rt></ruby>=1cm</th>
+                <th id="noteWireColHead"><ruby>針金<rt>はりがね</rt></ruby>(100光年=1cm)</th>
+                <th>おおきさ（<ruby>太陽<rt>たいよう</rt></ruby>比）</th>
+                <th><ruby>温度<rt>おんど</rt></ruby>・いろ</th>
+                <th>あかるさ</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Notebook Writing Prompt Cards (Matching Handwritten Memo ③) -->
+      <div class="note-prompts-grid">
+        <article class="note-prompt-card">
+          <h3>💭 つくってみて おもったこと</h3>
+          <ul>
+            <li>まえから みたときと、よこから みたときで <strong>いちばん おどろいた こと</strong> は なに？</li>
+            <li>「みつぼし」は 3つ ならんで みえるのに、じつは <strong>アルニラムだけ すごく とおかった</strong> ね！</li>
+            <li><strong>いちばん おおきい ベテルギウス</strong> と、<strong>いちばん とおい アルニラム</strong> の ちがいを かいてみよう。</li>
+            <li>1<ruby>光年<rt>こうねん</rt></ruby>＝1cm にしたら 20m（でんしゃ1りょうぶん！）に なるって しって どう おもった？</li>
+          </ul>
+          <details class="parent-tip">
+            <summary>👨‍👩‍👧 ノートに書くときの声かけ</summary>
+            <div class="parent-tip-body">
+              「いちばん意外だった星はどれ？」「もし宇宙船でベラトリックスからアルニラムまで行ったらどう見えるかな？」と問いかけて、子どもの言葉のまま1〜2文で書くととても良い感想になります。
+            </div>
+          </details>
+        </article>
+
+        <article class="note-prompt-card">
+          <h3>🛠️ つくりかた を まとめる</h3>
+          <ul>
+            <li><strong>ようい した もの：</strong> <ruby>板<rt>いた</rt></ruby>、<ruby>針金<rt>はりがね</rt></ruby>、ビー<ruby>玉<rt>だま</rt></ruby>・ビーズ・BB<ruby>弾<rt>だん</rt></ruby>、とうめいの <ruby>下<rt>した</rt></ruby>じき、ペン、定規（じょうぎ）</li>
+            <li><strong>きめた ルール：</strong>「なん<ruby>光年<rt>こうねん</rt></ruby>を 1cm に したか」と「どうやって たま を えらんだか」をかこう！</li>
+            <li><strong>くふう した こと：</strong> まえから みたときに ちゃんと オリオン<ruby>座<rt>ざ</rt></ruby>に みえるように した くふう。</li>
+            <li><strong>たいへん だった こと：</strong> <ruby>針金<rt>はりがね</rt></ruby>を まっすぐ たてること や、いちあわせ など。</li>
+          </ul>
+        </article>
+
+        <article class="note-prompt-card">
+          <h3>🚀 つぎに やりたいこと</h3>
+          <ul>
+            <li>ほんとうの <ruby>冬<rt>ふゆ</rt></ruby>の <ruby>夜空<rt>よぞら</rt></ruby>で、<strong>ベテルギウス（あか）と リゲル（あおじろ）の いろの ちがい</strong> を たしかめたい！</li>
+            <li><ruby>双眼鏡<rt>そうがんきょう</rt></ruby>で <strong>オリオン<ruby>大星雲<rt>だいせいうん</rt></ruby></strong> や <strong><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>大三角<rt>だいさんかく</rt></ruby></strong> を さがしてみたい！</li>
+            <li><strong>ほかの <ruby>星座<rt>せいざ</rt></ruby></strong>（<ruby>北斗七星<rt>ほくとしちせい</rt></ruby> や カシオペア<ruby>座<rt>ざ</rt></ruby>、さそり<ruby>座<rt>ざ</rt></ruby>）でも 立体（りったい）もけいを つくって くらべてみたい！</li>
+            <li>プラネタリウムに いって、もっと うちゅうの ことを しらべたい！</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SOURCES & FACT CHECK (ADULT) ==================== -->
+    <section id="panel-sources" class="tab-panel" role="tabpanel">
+      <div class="card section-pad">
+        <h2 class="section-heading">
+          📚 データ・出典・ファクトチェック（保護者・大人向け）
+        </h2>
+        <p class="section-lead">
+          このアプリで使っている距離・大きさ・表面温度・等級の数値と一次出典（査読論文・天体カタログ）をまとめました。図鑑やWebサイトによって数字が違うときの確認や、自由研究の「参考文献」欄の記述にご活用ください。
+        </p>
+
+        <div class="ref-note-box">
+          <strong>⚠️ 図鑑や論文によって「星までの距離」が違う理由（重要な補足）</strong><br>
+          オリオン座の主な星は非常に明るく（1〜2等星）、かつ数百〜2,000光年と遠いため、最新の位置天文衛星 <strong>Gaia（ガイア）</strong> では明るすぎてセンサーが飽和し、直接の年周視差が測れません。そのため、多くの図鑑やプラネタリウムは <strong>ヒッパルコス衛星改訂カタログ（van Leeuwen 2007）</strong> を基準値としています。<br>
+          本アプリでも日本の教育向け資料と整合しやすい <strong>van Leeuwen (2007) ＋ ベテルギウス最新解析（Joyce et al. 2020）</strong> を代表値として採用していますが、特に<strong>三つ星（ミンタカ・アルニタク・アルニラム）</strong>は「ヒッパルコス衛星値」と「星団所属・干渉計による最新研究値」に大きな差があるため、下の表に両方を併記しています。
+        </div>
+
+        <div class="wire-table-wrap">
+          <table class="data-table" aria-label="オリオン座 7星および関連天体の出典・ファクトチェック一覧">
+            <thead>
+              <tr>
+                <th>天体名・記号</th>
+                <th>アプリ採用値（距離・半径・温度・等級）</th>
+                <th>観測誤差・最新論文での別推定値</th>
+                <th>主な出典（一次論文・カタログ）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;"><strong>ベラトリックス</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">γ Ori / HIP 25336</span></td>
+                <td>距離：約250光年<br>半径：約6 R☉<br>温度：約22,000℃ (22,000 K)<br>等級：1.64等 (B2 III)</td>
+                <td>77 ± 3 pc (252 ± 10光年)<br>半径：5.75〜6.0 R☉</td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Challouf et al. (2014) <em>A&amp;A</em> 570, A104</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>ベテルギウス</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">α Ori / HIP 27989</span></td>
+                <td>距離：約550光年<br>半径：約760 R☉ (700〜1,000倍)<br>温度：約3,300℃ (3,600 K)<br>等級：0.0〜1.6等 (M1–M2 Ia-ab)</td>
+                <td>168 (+27/−15) pc ≒ 548光年<br>半径：764 (+116/−62) R☉<br>※Harper et al. (2017)では約724光年、旧図鑑では約640光年と記載されることも多い</td>
+                <td>Joyce et al. (2020) <em>ApJ</em> 902, 63<br>Harper et al. (2017) <em>AJ</em> 154, 11<br>Levesque et al. (2005) <em>ApJ</em> 628, 973</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>サイフ</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">κ Ori / HIP 27366</span></td>
+                <td>距離：約650光年<br>半径：約22 R☉<br>温度：約26,000℃ (26,500 K)<br>等級：2.06等 (B0.5 Ia)</td>
+                <td>198 ± 9 pc (646 ± 30光年)<br>半径：22.2 R☉</td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Searle et al. (2008) <em>A&amp;A</em> 481, 777</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>ミンタカ</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">δ Ori / HIP 25930</span></td>
+                <td>距離：約690光年<br>半径：約16.5 R☉ (主星Aa1)<br>温度：約29,500℃ (29,500 K)<br>等級：2.23等 (O9.5 II 多重連星)</td>
+                <td>ヒッパルコス値：約212 pc (690光年)<br><strong>※最新分光・星団解析 (Shenar et al. 2015)</strong> では多重連星の誤差を補正し <strong>約380 pc (約1,200光年)</strong> を支持</td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Shenar et al. (2015) <em>ApJ</em> 809, 135</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>アルニタク</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">ζ Ori / HIP 26727</span></td>
+                <td>距離：約740光年<br>半径：約20 R☉ (主星Aa)<br>温度：約29,500℃ (29,500 K)<br>等級：1.77等 (O9.5 Iab 三重連星)</td>
+                <td>ヒッパルコス値：約226 pc (736光年)<br><strong>※干渉計解析 (Hummel et al. 2013)</strong> では軌道視差 約294 pc (約960光年)／Orion OB1星団距離 <strong>約387 pc (約1,260光年)</strong></td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Hummel et al. (2013) <em>A&amp;A</em> 554, A52</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>リゲル</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">β Ori / HIP 24436</span></td>
+                <td>距離：約860光年<br>半径：約79 R☉<br>温度：約12,000℃ (12,100 K)<br>等級：0.13等 (B8 Ia)</td>
+                <td>264 ± 24 pc (861 ± 78光年)<br>半径：78.9 ± 7.4 R☉<br>有効温度：12,100 ± 150 K</td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Moravveji et al. (2012) <em>ApJ</em> 747, 108<br>Przybilla et al. (2006) <em>A&amp;A</em> 445, 1099</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>アルニラム</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">ε Ori / HIP 26311</span></td>
+                <td>距離：約2,000光年<br>半径：約32 R☉ (24〜32倍)<br>温度：約27,000℃ (27,000〜27,500 K)<br>等級：1.69等 (B0 Ia)</td>
+                <td>ヒッパルコス値：606 pc (約1,976光年)<br>※視差誤差が大きく、星団(Orion OB1b)距離と合わせ約1,300〜2,000光年の幅がある<br>半径：24 R☉ (Crowther 2006)〜32.4 R☉ (Searle 2008)</td>
+                <td>van Leeuwen (2007) <em>A&amp;A</em> 474, 653<br>Searle et al. (2008) <em>A&amp;A</em> 481, 777<br>Crowther et al. (2006) <em>A&amp;A</em> 446, 279</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>オリオン大星雲</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">M42 / NGC 1976</span></td>
+                <td>距離：約1,350光年</td>
+                <td>414 ± 7 pc (1,344 ± 20光年) VLBA電波年周視差による高精度測定</td>
+                <td>Menten et al. (2007) <em>A&amp;A</em> 474, 515</td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;"><strong>太陽（比較基準）</strong><br><span style="font-size:0.76rem; color:#9ec4f5;">Sun</span></td>
+                <td>半径：1 R☉ (約69.6万km)<br>温度：約5,500℃ (5,772 K)<br>体積：地球の約130万倍</td>
+                <td>IAU 2015 公称値（直径は地球の約109倍）</td>
+                <td>IAU 2015 Resolution B3 / 国立天文台『理科年表』</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:18px 0 6px; font-size:1rem; color:var(--accent-yellow);">
+          🔗 参考データベース・日本語の公的サイト（自由研究の参考文献におすすめ）
+        </h3>
+        <ul class="ref-list">
+          <li><strong>国立天文台（NAOJ）ほしぞら情報・質問集</strong>：<a href="https://www.nao.ac.jp/astro/sky/" target="_blank" rel="noopener noreferrer">https://www.nao.ac.jp/astro/sky/</a>（冬の星座・オリオン座・光年の解説）</li>
+          <li><strong>SIMBAD 天体データベース（ストラスブール天文データセンター）</strong>：<a href="https://simbad.u-strasbg.fr/simbad/" target="_blank" rel="noopener noreferrer">https://simbad.u-strasbg.fr/simbad/</a>（HIP番号・等級・スペクトル型の原典照会）</li>
+          <li><strong>Hipparcos New Reduction (van Leeuwen 2007)</strong>：<a href="https://doi.org/10.1051/0004-6361:20078357" target="_blank" rel="noopener noreferrer">doi:10.1051/0004-6361:20078357</a></li>
+          <li><strong>Betelgeuse Distance &amp; Radius (Joyce et al. 2020, ApJ)</strong>：<a href="https://doi.org/10.3847/1538-4357/abb8db" target="_blank" rel="noopener noreferrer">doi:10.3847/1538-4357/abb8db</a></li>
+          <li><strong>Orion Nebula VLBA Distance (Menten et al. 2007, A&amp;A)</strong>：<a href="https://doi.org/10.1051/0004-6361:20078247" target="_blank" rel="noopener noreferrer">doi:10.1051/0004-6361:20078247</a></li>
+          <li><strong>星の名前の由来（IAU 恒星名ワーキンググループ / WGSN）</strong>：<a href="https://exopla.net/star-names/modern-iau-star-names/" target="_blank" rel="noopener noreferrer">IAU Catalog of Star Names</a>・アレン『Star Names: Their Lore and Meaning』</li>
+        </ul>
+
+        <div class="ref-note-box" style="margin-top:16px; margin-bottom:0; background:rgba(105,240,174,0.08); border-color:rgba(105,240,174,0.34); color:#e2fff0;">
+          <strong>💡 自由研究の「さらに一歩」アドバイス（保護者向け）</strong><br>
+          もし図書館の図鑑とこのアプリの距離が少し違っていたら、「どうして本によって数字がちがうの？」と気づけたこと自体が素晴らしい自由研究のテーマになります！<br>
+          「星が遠すぎて測るのがむずかしく、新しい望遠鏡や計算方法が出るたびに少しずつ正確になっている」とノートに書くと、科学の本質に迫る立派な考察になります。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Help Modal (Light-Year, Magnitude, Temperature) -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <h2 id="helpModalTitle" class="modal-title">
+        ✨ 自由研究（じゆうけんきゅう）の ことば <ruby>辞典<rt>じてん</rt></ruby>
+      </h2>
+      <div class="modal-body">
+        <p><strong>① 1<ruby>光年<rt>こうねん</rt></ruby>（こうねん）って なに？</strong></p>
+        <p>
+          じかん ではなく<strong>「きょり（ながさ）」</strong>の たんい だよ。うちゅうで いちばん はやい「ひかり」は 1びょうで <ruby>地球<rt>ちきゅう</rt></ruby>を 7しゅうはん まわるよ！
+        </p>
+        <div class="modal-highlight">
+          その ひかりが 1ねんかん ずっと すすんだ きょりが「1<ruby>光年<rt>こうねん</rt></ruby>（やく 9.5ちょう km）」だよ！
+        </div>
+
+        <p><strong>② <ruby>等級<rt>とうきゅう</rt></ruby>（1とうせい・2とうせい）って なに？</strong></p>
+        <p>
+          <ruby>地球<rt>ちきゅう</rt></ruby>から みた「あかるさ」の ランク だよ。<strong>すうじが ちいさい ほど あかるい</strong> ほしなんだ（1とうせい は 2とうせい より やく2.5ばい あかるいよ！）。
+        </p>
+
+        <p><strong>③ <ruby>変光星<rt>へんこうせい</rt></ruby>・<ruby>連星<rt>れんせい</rt></ruby>って なに？</strong></p>
+        <p>
+          ・<strong><ruby>変光星<rt>へんこうせい</rt></ruby></strong>：ほしの おおきさが ふくらんだり ちぢんだり して、あかるさが かわる ほし（ベテルギウス など）。<br>
+          ・<strong><ruby>連星<rt>れんせい</rt></ruby></strong>：1つの ほしに みえるのに、じつは 2つや 3つの ほしが なかよく まわりあっている ほし（ミンタカ・アルニタク など）。
+        </p>
+      </div>
+      <button type="button" id="closeModalBtn" class="modal-close">わかった！ とじる</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STARS = [
+    {
+      id: 'bellatrix',
+      rank: 1,
+      name: 'ベラトリックス',
+      part: 'みぎうえ の かた',
+      type: '青白い巨星',
+      meaning: 'ラテン語で「おんなせんし」',
+      ly: 250,
+      sizeSun: 6,
+      sizeLabel: 'やく 6倍',
+      sizeSub: '太陽を6こ ならべた はば！',
+      temp: 22000,
+      tempLabel: 'やく 22,000℃',
+      tempSub: '太陽の やく3.7ばい あつい！',
+      magNum: 1.64,
+      magLabel: '2等星 (1.64)',
+      magSub: '1等星に とてもちかい あかるさ',
+      color: '#a8dcff',
+      glow: '#52b8ff',
+      radius: 11,
+      beadIdea: '中ビーズ (8〜10mm・青白)',
+      front: { x: 565, y: 130, lx: 0, ly: -28, anchor: 'middle' },
+      side:  { x: 196, y: 152, lx: 22, ly: 5, anchor: 'start' },
+      analogy: 'おへやの てんじょう の たかさ くらい！',
+      analogyKey: 'room',
+      trivia: 'オリオンざの おもな 7つの ほしの なかで、いちばん ちきゅうに ちかい ほし だよ。いま みている ひかりは、やく250ねんまえ（江戸時代！）に しゅっぱつ した ひかり なんだ！',
+      parentTip: '「ベラトリックスの光は江戸時代に出発して、今やっと私たちの目に届いたんだよ！」とタイムマシンの話をすると、子どもが『光年』の意味をぐっと実感できます。'
+    },
+    {
+      id: 'betelgeuse',
+      rank: 2,
+      name: 'ベテルギウス',
+      part: 'ひだりうえ の かた',
+      type: '赤色超巨星',
+      meaning: 'アラビア語で「きょじんの わきのした（かた）」',
+      ly: 550,
+      sizeSun: 760,
+      sizeLabel: 'やく 760倍',
+      sizeSub: '太陽の 700〜1,000ばい（No.1!）',
+      temp: 3300,
+      tempLabel: 'やく 3,300℃',
+      tempSub: 'あかい＝じつは ほかより ひくい温度',
+      magNum: 0.45,
+      magLabel: '1等星 (0.0〜1.6)',
+      magSub: 'あかるさが かわる「変光星」',
+      color: '#ff8a5b',
+      glow: '#ff5226',
+      radius: 15.5,
+      beadIdea: '大ビー玉 (15〜17mm・赤オレンジ)',
+      front: { x: 235, y: 108, lx: 0, ly: -32, anchor: 'middle' },
+      side:  { x: 288, y: 100, lx: 24, ly: 5, anchor: 'start' },
+      analogy: 'キリン 1とうぶん の たかさ くらい！',
+      analogyKey: 'giraffe',
+      trivia: 'あかい オレンジいろに かがやく とっても おおきな ほし。としをとった ほしで、しょうらい「ちょうしんせい ばくはつ」という 大ばくはつ を おこすかも しれないんだ！',
+      parentTip: '「赤いから熱いんじゃないの？」と子どもが思ったらチャンス！「ガスコンロの赤い火より青い火のほうが熱いんだよ。星も同じなんだよ」と教えてあげると大発見になります。'
+    },
+    {
+      id: 'saiph',
+      rank: 3,
+      name: 'サイフ',
+      part: 'ひだりした の あし',
+      type: '青色超巨星',
+      meaning: 'アラビア語で「きょじんの つるぎ」',
+      ly: 650,
+      sizeSun: 22,
+      sizeLabel: 'やく 22倍',
+      sizeSub: '太陽の 22ばい の ちょっけい！',
+      temp: 26000,
+      tempLabel: 'やく 26,000℃',
+      tempSub: '超こうおん で あおじろい！',
+      magNum: 2.06,
+      magLabel: '2等星 (2.06)',
+      magSub: 'すこし おちついた 2等星',
+      color: '#bfe4ff',
+      glow: '#6cc4ff',
+      radius: 10.5,
+      beadIdea: 'BB弾・小ビーズ (6mm・青白)',
+      front: { x: 268, y: 445, lx: 0, ly: 36, anchor: 'middle' },
+      side:  { x: 318, y: 430, lx: 22, ly: 5, anchor: 'start' },
+      analogy: 'ようちえんバス 1だいぶん の ながさ くらい！',
+      analogyKey: 'minibus',
+      trivia: 'あつすぎる ため、だしている つよい ひかりの おおくが にんげんの めに みえない「しがいせん」なんだ。だから ほんとうは リゲルと おなじくらい パワフル なのに 2とうせい に みえるよ！',
+      parentTip: '「目に見えない光（紫外線）をたくさん出しているから暗く見えるだけ」というお話は、日焼け止めや太陽の光とつなげて話すと子どもにも分かりやすいです。'
+    },
+    {
+      id: 'mintaka',
+      rank: 4,
+      name: 'ミンタカ',
+      part: 'みつぼし の みぎ',
+      type: '青白い多重連星',
+      meaning: 'アラビア語で「ベルト（おび）」',
+      ly: 690,
+      sizeSun: 16.5,
+      sizeLabel: 'やく 16.5倍',
+      sizeSub: 'いくつもの ほしが よびあう連星',
+      temp: 29500,
+      tempLabel: 'やく 29,500℃',
+      tempSub: 'オリオン座で トップクラスの あつさ！',
+      magNum: 2.23,
+      magLabel: '2等星 (2.23)',
+      magSub: 'みつぼし の なかで 3ばんめ',
+      color: '#b5e3ff',
+      glow: '#5bc0ff',
+      radius: 10.5,
+      beadIdea: 'BB弾・小ビーズ (6mm・白青)',
+      front: { x: 480, y: 250, lx: 24, ly: 22, anchor: 'start' },
+      side:  { x: 330, y: 206, lx: 22, ly: 5, anchor: 'start' },
+      analogy: 'がっこうの きょうしつ の よこはば くらい！',
+      analogyKey: 'classroom',
+      trivia: '1つの ほしに みえるけど、じつは 5つほどの ほしが チームを つくって まわりあっている「たじゅう れんせい」だよ。ほぼ まひがし から のぼって、まにし に しずむ んだ！',
+      parentTip: '天の赤道のほぼ真上にあるため、ほぼ真東から昇り真西に沈みます。「昔の船乗りや旅人はミンタカで方角をたしかめていたんだよ」と話すとロマンが広がります。'
+    },
+    {
+      id: 'alnitak',
+      rank: 5,
+      name: 'アルニタク',
+      part: 'みつぼし の ひだり',
+      type: '青色超巨星・3重連星',
+      meaning: 'アラビア語で「ベルト（おび）」',
+      ly: 740,
+      sizeSun: 20,
+      sizeLabel: 'やく 20倍',
+      sizeSub: '3つの ほしが チーム（3重連星）',
+      temp: 29500,
+      tempLabel: 'やく 29,500℃',
+      tempSub: 'ミンタカと ならぶ 超こうおん！',
+      magNum: 1.77,
+      magLabel: '2等星 (1.77)',
+      magSub: 'あかるめの 2等星',
+      color: '#b8e5ff',
+      glow: '#5ac2ff',
+      radius: 11.2,
+      beadIdea: '中ビーズ (8mm・青白)',
+      front: { x: 320, y: 290, lx: -24, ly: 22, anchor: 'end' },
+      side:  { x: 346, y: 316, lx: 22, ly: 5, anchor: 'start' },
+      analogy: 'おおきな きょうしつ の たて の ながさ くらい！',
+      analogyKey: 'bigroom',
+      trivia: '3つの ほしが まわりあう「3じゅう れんせい」だよ。ちかくには、うまの かお の かたちに みえる ゆうめいな「ばとうせいうん」や「もえるき せいうん」が あるんだ！',
+      parentTip: '「三つ星のミンタカとアルニタクは距離がだいたい同じ（690光年と740光年）なのに、真ん中のアルニラムだけ2,000光年とめちゃくちゃ奥にあるんだよ」と模型で比べると最高です！'
+    },
+    {
+      id: 'rigel',
+      rank: 6,
+      name: 'リゲル',
+      part: 'みぎした の あし',
+      type: '青色超巨星',
+      meaning: 'アラビア語で「きょじんの あし」',
+      ly: 860,
+      sizeSun: 79,
+      sizeLabel: 'やく 79倍',
+      sizeSub: 'ベテルギウスに つぐ 2ばんめの大きさ！',
+      temp: 12000,
+      tempLabel: 'やく 12,000℃',
+      tempSub: '太陽の やく2ばい あつくて 青白い',
+      magNum: 0.13,
+      magLabel: '1等星 (0.13)',
+      magSub: 'オリオン座で いちばん あかるい！',
+      color: '#d4f1ff',
+      glow: '#70d2ff',
+      radius: 15.5,
+      beadIdea: '大ビー玉 (15〜17mm・青白)',
+      front: { x: 552, y: 428, lx: 0, ly: 38, anchor: 'middle' },
+      side:  { x: 382, y: 374, lx: 26, ly: 5, anchor: 'start' },
+      analogy: 'おおきな ろせんバス 1だいぶん くらい！',
+      analogyKey: 'citybus',
+      trivia: 'ベテルギウスより ずっと とおくに あるのに、オリオンざで いちばん あかるく みえる 1とうせい！ ほんとうの あかるさは、なんと 太陽の やく6まん〜12まん倍 も あるんだよ！',
+      parentTip: '「ベテルギウスより遠いのに、なんでリゲルのほうが明るいの？」と質問してみてください。遠くの強いライトと近くの弱いライトに例えると納得してくれます！'
+    },
+    {
+      id: 'alnilam',
+      rank: 7,
+      name: 'アルニラム',
+      part: 'みつぼし の まんなか',
+      type: '青色超巨星',
+      meaning: 'アラビア語で「しんじゅの つらなり」',
+      ly: 2000,
+      sizeSun: 32,
+      sizeLabel: 'やく 24〜32倍',
+      sizeSub: 'とても つよく かがやく 青色超巨星',
+      temp: 27000,
+      tempLabel: 'やく 27,000℃',
+      tempSub: '太陽の やく4.5ばい あつい！',
+      magNum: 1.69,
+      magLabel: '2等星 (1.69)',
+      magSub: 'みつぼし の なかで いちばん あかるい',
+      color: '#cceeff',
+      glow: '#5ed4ff',
+      radius: 12.8,
+      beadIdea: '中ビーズ (9〜10mm・キラキラ白青)',
+      front: { x: 400, y: 270, lx: 0, ly: -28, anchor: 'middle' },
+      side:  { x: 730, y: 262, lx: -24, ly: 5, anchor: 'end' },
+      analogy: 'でんしゃ 1りょうぶん（25mプールの ほとんど！）',
+      analogyKey: 'train',
+      trivia: 'みつぼしの まんなかに ならんで みえるけど、じつは ほかの ほしより ダントツで とおく（やく2,000こうねん）に あるよ！ 太陽の やく30〜50まん倍 もの つよさで かがやく ちょうモンスター星 なんだ！',
+      parentTip: '自由研究のいちばんの主役になる星です！「2,000年前（弥生時代！）に出た光が今とどいていること」「三つ星の真ん中だけめちゃくちゃ奥にあること」は、模型を横から見たときの最大の驚きになります！'
+    }
+  ];
+
+  const EDGES = [
+    ['betelgeuse', 'bellatrix'],
+    ['betelgeuse', 'alnitak'],
+    ['bellatrix', 'mintaka'],
+    ['alnitak', 'alnilam'],
+    ['alnilam', 'mintaka'],
+    ['alnitak', 'saiph'],
+    ['mintaka', 'rigel'],
+    ['saiph', 'rigel']
+  ];
+
+  const ANALOGY_SVGS = {
+    room: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="10" y="10" width="52" height="36" rx="4" fill="#1e3a6e" stroke="#7dd3fc" stroke-width="2"/>
+      <line x1="10" y1="10" x2="62" y2="10" stroke="#ffd859" stroke-width="3"/>
+      <rect x="28" y="24" width="16" height="22" rx="2" fill="#38bdf8" opacity="0.7"/>
+      <path d="M6 12 L6 44 M3 15 L6 11 L9 15 M3 41 L6 45 L9 41" stroke="#ffd859" stroke-width="2" fill="none"/>
+    </svg>`,
+    giraffe: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="28" y="28" width="22" height="12" rx="5" fill="#ffd166"/>
+      <rect x="30" y="38" width="4" height="12" rx="2" fill="#f4a261"/>
+      <rect x="44" y="38" width="4" height="12" rx="2" fill="#f4a261"/>
+      <rect x="27" y="11" width="6" height="21" rx="3" fill="#ffd166"/>
+      <ellipse cx="26" cy="11" rx="7" ry="4.5" fill="#ffd166"/>
+      <circle cx="24" cy="10" r="1.3" fill="#1b263b"/>
+      <circle cx="35" cy="33" r="2.2" fill="#c97a2b"/>
+      <circle cx="43" cy="34" r="2" fill="#c97a2b"/>
+      <circle cx="30" cy="21" r="1.8" fill="#c97a2b"/>
+    </svg>`,
+    minibus: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="10" y="16" width="52" height="24" rx="7" fill="#ffd859"/>
+      <rect x="15" y="20" width="11" height="9" rx="2" fill="#1d3557"/>
+      <rect x="29" y="20" width="11" height="9" rx="2" fill="#1d3557"/>
+      <rect x="43" y="20" width="14" height="9" rx="2" fill="#1d3557"/>
+      <circle cx="22" cy="41" r="5.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="51" cy="41" r="5.5" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+    </svg>`,
+    classroom: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="8" y="10" width="56" height="26" rx="4" fill="#166534" stroke="#d97706" stroke-width="3"/>
+      <line x1="16" y1="20" x2="36" y2="20" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+      <line x1="16" y1="27" x2="48" y2="27" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+      <rect x="16" y="40" width="14" height="7" rx="2" fill="#93c5fd"/>
+      <rect x="42" y="40" width="14" height="7" rx="2" fill="#93c5fd"/>
+    </svg>`,
+    bigroom: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="8" y="12" width="56" height="32" rx="4" fill="#1e3a6e" stroke="#7dd3fc" stroke-width="2"/>
+      <rect x="14" y="18" width="18" height="10" rx="2" fill="#60a5fa"/>
+      <rect x="40" y="18" width="18" height="10" rx="2" fill="#60a5fa"/>
+      <line x1="12" y1="36" x2="60" y2="36" stroke="#ffd859" stroke-width="2.5"/>
+      <path d="M16 32 L11 36 L16 40 M56 32 L61 36 L56 40" stroke="#ffd859" stroke-width="2" fill="none"/>
+    </svg>`,
+    citybus: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="6" y="14" width="60" height="26" rx="6" fill="#38bdf8"/>
+      <rect x="6" y="29" width="60" height="5" fill="#ffffff" opacity="0.85"/>
+      <rect x="11" y="18" width="10" height="9" rx="1.5" fill="#0f172a"/>
+      <rect x="24" y="18" width="10" height="9" rx="1.5" fill="#0f172a"/>
+      <rect x="37" y="18" width="10" height="9" rx="1.5" fill="#0f172a"/>
+      <rect x="50" y="18" width="12" height="9" rx="1.5" fill="#0f172a"/>
+      <circle cx="19" cy="41" r="5.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+      <circle cx="53" cy="41" r="5.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+    </svg>`,
+    train: `<svg viewBox="0 0 72 54" width="60" height="45">
+      <rect x="4" y="15" width="64" height="23" rx="6" fill="#e2e8f0"/>
+      <rect x="4" y="27" width="64" height="5" fill="#22c55e"/>
+      <rect x="10" y="19" width="9" height="7" rx="1.5" fill="#1e3a8a"/>
+      <rect x="22" y="19" width="9" height="7" rx="1.5" fill="#1e3a8a"/>
+      <rect x="34" y="19" width="9" height="7" rx="1.5" fill="#1e3a8a"/>
+      <rect x="46" y="19" width="9" height="7" rx="1.5" fill="#1e3a8a"/>
+      <rect x="58" y="19" width="7" height="7" rx="1.5" fill="#1e3a8a"/>
+      <line x1="4" y1="43" x2="68" y2="43" stroke="#94a3b8" stroke-width="2.5"/>
+    </svg>`
+  };
+
+  const state = {
+    activeTab: 'stars',
+    selectedId: 'betelgeuse',
+    angle: 0, // 0..90 degrees
+    showLines: true,
+    showHunter: true,
+    sizeMode: 'all', // 'all' | 'zoom'
+    maxWireCm: 20, // 20 => 100ly=1cm, 40 => 50ly=1cm, 2000 => 1ly=1cm
+    noteSort: 'distance', // 'distance' | 'size' | 'bright'
+    visited: new Set(['betelgeuse']),
+    animFrame: null
+  };
+
+  const starById = Object.fromEntries(STARS.map(s => [s.id, s]));
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function createSvgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, v);
+    }
+    return el;
+  }
+
+  function formatMeters(cm) {
+    const m = Math.floor(cm / 100);
+    const rem = Math.round(cm % 100);
+    if (m === 0) return `${rem}cm`;
+    return rem === 0 ? `${m}m` : `${m}m ${rem}cm`;
+  }
+
+  function formatWireCm(ly) {
+    const cm = (ly / 2000) * state.maxWireCm;
+    if (cm >= 100) return `${Math.round(cm).toLocaleString()} cm (${formatMeters(cm)})`;
+    return `${cm.toFixed(1).replace(/\.0$/, '')} cm`;
+  }
+
+  function getScaleLabel() {
+    const lyPerCm = 2000 / state.maxWireCm;
+    if (Number.isInteger(lyPerCm)) return `${lyPerCm}光年 ＝ 1cm`;
+    return `約${lyPerCm.toFixed(1)}光年 ＝ 1cm`;
+  }
+
+  // DOM References
+  const tabBtns = document.querySelectorAll('.main-tab-btn');
+  const tabPanels = {
+    stars: document.getElementById('panel-stars'),
+    story: document.getElementById('panel-story'),
+    model: document.getElementById('panel-model'),
+    notes: document.getElementById('panel-notes'),
+    sources: document.getElementById('panel-sources')
+  };
+
+  const bgStarsLayer = document.getElementById('bgStarsLayer');
+  const hunterArtLayer = document.getElementById('hunterArtLayer');
+  const frontExtrasLayer = document.getElementById('frontExtrasLayer');
+  const sideExtrasLayer = document.getElementById('sideExtrasLayer');
+  const depthGridLines = document.getElementById('depthGridLines');
+  const sightRaysLayer = document.getElementById('sightRaysLayer');
+  const dropLinesLayer = document.getElementById('dropLinesLayer');
+  const rulerTicks = document.getElementById('rulerTicks');
+  const constellationLinesLayer = document.getElementById('constellationLinesLayer');
+  const activeRay = document.getElementById('activeRay');
+  const starsLayer = document.getElementById('starsLayer');
+
+  const btnFront = document.getElementById('btnFront');
+  const btnSide = document.getElementById('btnSide');
+  const btnHunter = document.getElementById('btnHunter');
+  const btnLines = document.getElementById('btnLines');
+  const btnOrderWalk = document.getElementById('btnOrderWalk');
+  const stageCaption = document.getElementById('stageCaption');
+  const stageReaction = document.getElementById('stageReaction');
+
+  const progressPill = document.getElementById('progressPill');
+  const visitedCount = document.getElementById('visitedCount');
+  const completeBanner = document.getElementById('completeBanner');
+
+  const detailOrb = document.getElementById('detailOrb');
+  const detailRank = document.getElementById('detailRank');
+  const detailPart = document.getElementById('detailPart');
+  const detailType = document.getElementById('detailType');
+  const detailName = document.getElementById('detailName');
+  const detailMeaning = document.getElementById('detailMeaning');
+  const detailLy = document.getElementById('detailLy');
+  const detailLySub = document.getElementById('detailLySub');
+  const detailSize = document.getElementById('detailSize');
+  const detailSizeSub = document.getElementById('detailSizeSub');
+  const detailTemp = document.getElementById('detailTemp');
+  const detailTempSub = document.getElementById('detailTempSub');
+  const detailMag = document.getElementById('detailMag');
+  const detailMagSub = document.getElementById('detailMagSub');
+  const detailCm = document.getElementById('detailCm');
+  const detailMeter = document.getElementById('detailMeter');
+  const detailDiyQuick = document.getElementById('detailDiyQuick');
+  const analogyArt = document.getElementById('analogyArt');
+  const analogyText = document.getElementById('analogyText');
+  const analogyRatio = document.getElementById('analogyRatio');
+  const detailGauge = document.getElementById('detailGauge');
+  const detailTrivia = document.getElementById('detailTrivia');
+  const detailParentTip = document.getElementById('detailParentTip');
+  const starChips = document.getElementById('starChips');
+
+  const sizeModeAll = document.getElementById('sizeModeAll');
+  const sizeModeZoom = document.getElementById('sizeModeZoom');
+  const sizeSvg = document.getElementById('sizeSvg');
+  const sizeNoteBar = document.getElementById('sizeNoteBar');
+
+  const scaleBtns = document.querySelectorAll('.scale-btn');
+  const maxWireSlider = document.getElementById('maxWireSlider');
+  const maxWireVal = document.getElementById('maxWireVal');
+  const scaleSummaryText = document.getElementById('scaleSummaryText');
+  const wireTableBody = document.getElementById('wireTableBody');
+  const blueprintSvg = document.getElementById('blueprintSvg');
+
+  const sortBtns = document.querySelectorAll('[data-sort]');
+  const summaryTableBody = document.getElementById('summaryTableBody');
+  const noteWireColHead = document.getElementById('noteWireColHead');
+
+  const helpBtn = document.getElementById('helpBtn');
+  const helpModal = document.getElementById('helpModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  const svgStarNodes = {};
+  const svgEdgeNodes = [];
+  const svgDropLines = {};
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  // ===== BUILD STAGE SVG =====
+  function buildBackgroundStars() {
+    let seed = 42;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    for (let i = 0; i < 70; i++) {
+      const star = createSvgEl('circle', {
+        cx: (rand() * 788 + 6).toFixed(1),
+        cy: (rand() * 524 + 8).toFixed(1),
+        r: (rand() * 1.35 + 0.5).toFixed(2),
+        fill: i % 5 === 0 ? '#ffd89c' : '#d8ebff',
+        class: 'bg-twinkle'
+      });
+      star.style.setProperty('--dur', `${(2.8 + rand() * 3.8).toFixed(1)}s`);
+      star.style.setProperty('--delay', `${(rand() * 4).toFixed(1)}s`);
+      bgStarsLayer.appendChild(star);
+    }
+  }
+
+  function buildSideRulerAndGrid() {
+    [0, 500, 1000, 1500, 2000].forEach(ly => {
+      const x = 120 + (ly / 2000) * 610;
+      depthGridLines.appendChild(createSvgEl('line', {
+        x1: x, y1: 66, x2: x, y2: 484,
+        stroke: ly === 0 ? 'rgba(92, 225, 255, 0.35)' : 'rgba(154, 198, 255, 0.16)',
+        'stroke-width': ly === 0 ? '2' : '1.2',
+        'stroke-dasharray': ly === 0 ? '' : '4 6'
+      }));
+      rulerTicks.appendChild(createSvgEl('line', {
+        x1: x, y1: -6, x2: x, y2: 7,
+        stroke: '#9beeff', 'stroke-width': '2.5'
+      }));
+      const lblLy = createSvgEl('text', {
+        x, y: 26, 'text-anchor': 'middle', fill: '#e6f6ff', 'font-size': '13', 'font-weight': '800'
+      });
+      lblLy.textContent = `${ly.toLocaleString()}こうねん`;
+      rulerTicks.appendChild(lblLy);
+    });
+  }
+
+  function buildConstellationEdges() {
+    EDGES.forEach(([aId, bId]) => {
+      const a = starById[aId], b = starById[bId];
+      const line = createSvgEl('line', {
+        x1: a.front.x, y1: a.front.y, x2: b.front.x, y2: b.front.y,
+        stroke: 'rgba(152, 206, 255, 0.45)', 'stroke-width': '2.5', 'stroke-linecap': 'round'
+      });
+      constellationLinesLayer.appendChild(line);
+      svgEdgeNodes.push({ line, a, b });
+    });
+  }
+
+  function buildStarsAndSideLines() {
+    STARS.forEach(star => {
+      sightRaysLayer.appendChild(createSvgEl('line', {
+        x1: 89, y1: 265, x2: star.side.x, y2: star.side.y,
+        stroke: 'rgba(154, 198, 255, 0.2)', 'stroke-width': '1.5', 'stroke-dasharray': '4 5'
+      }));
+      const drop = createSvgEl('line', {
+        x1: star.side.x, y1: star.side.y + star.radius + 4, x2: star.side.x, y2: 486,
+        stroke: 'rgba(125, 211, 252, 0.26)', 'stroke-width': '1.5', 'stroke-dasharray': '3 4'
+      });
+      dropLinesLayer.appendChild(drop);
+      svgDropLines[star.id] = drop;
+
+      const g = createSvgEl('g', {
+        class: 'star-node', tabindex: '0', role: 'button',
+        'aria-label': `${star.name}、ちきゅうから やく ${star.ly} こうねん`
+      });
+
+      const hit = createSvgEl('circle', { r: '34', class: 'star-hit' });
+      const focusRing = createSvgEl('circle', {
+        r: String(star.radius + 14), fill: 'none', stroke: '#ffd859', 'stroke-width': '2.5', opacity: '0', class: 'focus-ring'
+      });
+      const selectedRing = createSvgEl('circle', {
+        r: String(star.radius + 10), fill: 'none', stroke: '#ffd859', 'stroke-width': '3', 'stroke-dasharray': '6 4', opacity: '0', class: 'selected-pulse'
+      });
+      const halo = createSvgEl('circle', {
+        r: String(star.radius * 1.9), fill: star.glow, opacity: '0.52', filter: 'url(#starBlur)', class: 'star-halo'
+      });
+      const core = createSvgEl('circle', {
+        r: String(star.radius), fill: star.color, stroke: '#ffffff', 'stroke-width': '1.8'
+      });
+      const sparkle = createSvgEl('circle', {
+        cx: String(-star.radius * 0.28), cy: String(-star.radius * 0.28),
+        r: String(Math.max(2.5, star.radius * 0.28)), fill: '#ffffff', opacity: '0.92'
+      });
+
+      const labelGroup = createSvgEl('g');
+      const labelBg = createSvgEl('rect', {
+        rx: '11', height: '24', fill: 'rgba(8, 17, 40, 0.86)',
+        stroke: 'rgba(154, 198, 255, 0.35)', 'stroke-width': '1.2'
+      });
+      const labelText = createSvgEl('text', {
+        fill: '#f5f9ff', 'font-size': '13.5', 'font-weight': '800', 'dominant-baseline': 'middle'
+      });
+      labelGroup.appendChild(labelBg);
+      labelGroup.appendChild(labelText);
+
+      const rankBadge = createSvgEl('g', { opacity: '0' });
+      const rankCircle = createSvgEl('circle', {
+        cx: String(-star.radius - 7), cy: String(-star.radius - 4), r: '11',
+        fill: '#ffd859', stroke: '#0b1736', 'stroke-width': '2'
+      });
+      const rankNum = createSvgEl('text', {
+        x: String(-star.radius - 7), y: String(-star.radius - 3.2),
+        'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        fill: '#0b1736', 'font-size': '12', 'font-weight': '900'
+      });
+      rankNum.textContent = String(star.rank);
+      rankBadge.appendChild(rankCircle);
+      rankBadge.appendChild(rankNum);
+
+      g.append(hit, focusRing, selectedRing, halo, core, sparkle, labelGroup, rankBadge);
+      g.addEventListener('click', () => selectStar(star.id));
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStar(star.id); }
+      });
+
+      starsLayer.appendChild(g);
+      svgStarNodes[star.id] = { g, selectedRing, labelGroup, labelBg, labelText, rankBadge };
+    });
+  }
+
+  function buildStarChips() {
+    starChips.innerHTML = '';
+    STARS.forEach(star => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'star-chip';
+      btn.dataset.id = star.id;
+      btn.innerHTML = `
+        <span class="chip-check" aria-hidden="true">✔</span>
+        <div class="chip-top">
+          <span class="chip-rank">${star.rank}</span>
+          <span class="chip-dot" style="background:${star.color}; box-shadow:0 0 8px ${star.glow};"></span>
+        </div>
+        <div class="chip-text-col">
+          <span class="chip-name">${star.name}</span>
+          <span class="chip-dist">${star.ly.toLocaleString()}<ruby>光年<rt>こうねん</rt></ruby></span>
+        </div>
+      `;
+      btn.addEventListener('click', () => selectStar(star.id));
+      starChips.appendChild(btn);
+    });
+  }
+
+  function updateStageByAngle(deg) {
+    state.angle = deg;
+
+    // Natural 3D rotation curve
+    const t = Math.sin((deg * Math.PI) / 180);
+    const frontFade = Math.max(0, 1 - deg / 50);
+    const sideFade = Math.max(0, (deg - 25) / 65);
+
+    frontExtrasLayer.setAttribute('opacity', frontFade.toFixed(3));
+    hunterArtLayer.setAttribute('opacity', (state.showHunter ? frontFade * 0.62 : 0).toFixed(3));
+    sideExtrasLayer.setAttribute('opacity', sideFade.toFixed(3));
+
+    const linesOpacity = state.showLines ? Math.max(0.14, 1 - t * 0.86) : 0;
+    constellationLinesLayer.setAttribute('opacity', linesOpacity.toFixed(3));
+
+    svgEdgeNodes.forEach(({ line, a, b }) => {
+      line.setAttribute('x1', lerp(a.front.x, a.side.x, t).toFixed(1));
+      line.setAttribute('y1', lerp(a.front.y, a.side.y, t).toFixed(1));
+      line.setAttribute('x2', lerp(b.front.x, b.side.x, t).toFixed(1));
+      line.setAttribute('y2', lerp(b.front.y, b.side.y, t).toFixed(1));
+    });
+
+    const isSideText = deg >= 55;
+    STARS.forEach(star => {
+      const node = svgStarNodes[star.id];
+      const x = lerp(star.front.x, star.side.x, t);
+      const y = lerp(star.front.y, star.side.y, t);
+      node.g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      node.rankBadge.setAttribute('opacity', Math.max(0, (deg - 35) / 45).toFixed(3));
+
+      const lx = lerp(star.front.lx, star.side.lx, t);
+      const ly = lerp(star.front.ly, star.side.ly, t);
+      const anchor = isSideText ? star.side.anchor : star.front.anchor;
+
+      node.labelText.textContent = isSideText
+        ? `${star.name} (${star.ly.toLocaleString()}こうねん)`
+        : star.name;
+      node.labelText.setAttribute('text-anchor', anchor);
+      node.labelText.setAttribute('x', lx.toFixed(1));
+      node.labelText.setAttribute('y', ly.toFixed(1));
+
+      const padX = 11;
+      const measured = typeof node.labelText.getComputedTextLength === 'function'
+        ? node.labelText.getComputedTextLength() : 0;
+      const estW = measured > 0
+        ? Math.max(66, measured + padX * 2)
+        : Math.max(66, node.labelText.textContent.length * (isSideText ? 11.8 : 13.5) + padX * 2);
+      let rectX = lx - estW / 2;
+      if (anchor === 'start') rectX = lx - padX;
+      if (anchor === 'end') rectX = lx - estW + padX;
+      node.labelBg.setAttribute('x', rectX.toFixed(1));
+      node.labelBg.setAttribute('y', (ly - 12).toFixed(1));
+      node.labelBg.setAttribute('width', estW.toFixed(1));
+    });
+
+    const sel = starById[state.selectedId];
+    activeRay.setAttribute('x2', lerp(sel.front.x, sel.side.x, t).toFixed(1));
+    activeRay.setAttribute('y2', lerp(sel.front.y, sel.side.y, t).toFixed(1));
+    activeRay.setAttribute('opacity', (sideFade * 0.92).toFixed(3));
+
+    // Update reaction & view switcher button states
+    const isSide = deg >= 45;
+    btnFront.classList.toggle('active', !isSide);
+    btnFront.setAttribute('aria-pressed', String(!isSide));
+    btnSide.classList.toggle('active', isSide);
+    btnSide.classList.toggle('side-style', isSide);
+    btnSide.setAttribute('aria-pressed', String(isSide));
+
+    if (!isSide) {
+      stageCaption.innerHTML = '<ruby>地球<rt>ちきゅう</rt></ruby>から まえを <ruby>見<rt>み</rt></ruby>た すがただよ！ ほしを タップして しらべよう。';
+      stageReaction.textContent = '👀 「オリオンざ だ！」';
+    } else {
+      stageCaption.innerHTML = 'うちゅうを <strong>よこから <ruby>見<rt>み</rt></ruby>た すがた</strong>だよ！ みぎの ほしほど とおくに あるよ。';
+      stageReaction.textContent = '😲 「何？！ バラバラだ！」';
+    }
+  }
+
+  function animateToAngle(targetDeg) {
+    if (state.animFrame) {
+      cancelAnimationFrame(state.animFrame);
+      state.animFrame = null;
+    }
+    const startDeg = state.angle;
+    const duration = 620;
+    const startTime = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - startTime) / duration);
+      updateStageByAngle(lerp(startDeg, targetDeg, easeInOutCubic(p)));
+      if (p < 1) {
+        state.animFrame = requestAnimationFrame(step);
+      } else {
+        updateStageByAngle(targetDeg);
+        state.animFrame = null;
+      }
+    }
+    state.animFrame = requestAnimationFrame(step);
+  }
+
+  // ===== SIZE COMPARISON SVG =====
+  function renderSizeComparison() {
+    sizeSvg.innerHTML = '';
+    const isAll = state.sizeMode === 'all';
+    sizeModeAll.classList.toggle('active', isAll);
+    sizeModeZoom.classList.toggle('active', !isAll);
+
+    // Order by size descending + Sun at right
+    const items = isAll
+      ? [
+          starById.betelgeuse,
+          starById.rigel,
+          starById.alnilam,
+          starById.saiph,
+          starById.alnitak,
+          starById.mintaka,
+          starById.bellatrix,
+          { id: 'sun', name: 'たいよう', sizeSun: 1, color: '#ffe566', glow: '#f59f00', sizeLabel: '1倍 (きじゅん)' }
+        ]
+      : [
+          starById.rigel,
+          starById.alnilam,
+          starById.saiph,
+          starById.alnitak,
+          starById.mintaka,
+          starById.bellatrix,
+          { id: 'sun', name: 'たいよう', sizeSun: 1, color: '#ffe566', glow: '#f59f00', sizeLabel: '1倍 (きじゅん)' }
+        ];
+
+    const baselineY = 200;
+    const maxSun = isAll ? 760 : 79;
+    const maxR = isAll ? 96 : 82;
+
+    // Subtle baseline
+    sizeSvg.appendChild(createSvgEl('line', {
+      x1: '24', y1: String(baselineY), x2: '896', y2: String(baselineY),
+      stroke: 'rgba(154, 198, 255, 0.25)', 'stroke-width': '1.5', 'stroke-dasharray': '4 5'
+    }));
+
+    // Spread positions evenly with extra room for largest star on left
+    const xs = isAll
+      ? [128, 305, 412, 502, 586, 668, 750, 840]
+      : [130, 290, 418, 526, 626, 724, 825];
+
+    items.forEach((item, idx) => {
+      const cx = xs[idx];
+      // True linear radius ratio with minimum visibility dot so Sun is still visible
+      const trueR = (item.sizeSun / maxSun) * maxR;
+      const drawR = Math.max(isAll ? 2.8 : 4, trueR);
+      const cy = baselineY - drawR;
+      const isSelected = item.id === state.selectedId;
+
+      const g = createSvgEl('g', {
+        style: item.id === 'sun' ? '' : 'cursor:pointer;'
+      });
+
+      if (isSelected) {
+        g.appendChild(createSvgEl('circle', {
+          cx, cy, r: (drawR + 7).toFixed(1),
+          fill: 'none', stroke: '#ffd859', 'stroke-width': '2.5', 'stroke-dasharray': '5 4'
+        }));
+      }
+
+      // Glow
+      g.appendChild(createSvgEl('circle', {
+        cx, cy, r: (drawR * 1.18 + 4).toFixed(1),
+        fill: item.glow, opacity: '0.26'
+      }));
+
+      // Sphere
+      g.appendChild(createSvgEl('circle', {
+        cx, cy, r: drawR.toFixed(1),
+        fill: item.color, stroke: '#ffffff', 'stroke-width': drawR > 10 ? '1.6' : '1'
+      }));
+
+      // Name label below baseline
+      const nameLbl = createSvgEl('text', {
+        x: cx, y: String(baselineY + 24),
+        'text-anchor': 'middle',
+        fill: isSelected ? '#ffd859' : '#f0f7ff',
+        'font-size': '13', 'font-weight': '800'
+      });
+      nameLbl.textContent = item.name;
+      g.appendChild(nameLbl);
+
+      const multLbl = createSvgEl('text', {
+        x: cx, y: String(baselineY + 43),
+        'text-anchor': 'middle',
+        fill: item.id === 'sun' ? '#ffe566' : '#9beeff',
+        'font-size': '11.5', 'font-weight': '700'
+      });
+      multLbl.textContent = item.id === 'sun' ? '1ばい' : `やく${item.sizeSun}ばい`;
+      g.appendChild(multLbl);
+
+      if (item.id !== 'sun') {
+        g.addEventListener('click', () => selectStar(item.id));
+      }
+      sizeSvg.appendChild(g);
+    });
+
+    // Callout arrow pointing to tiny Sun
+    const sunX = xs[xs.length - 1];
+    const callout = createSvgEl('text', {
+      x: sunX, y: '150', 'text-anchor': 'middle',
+      fill: '#ffe566', 'font-size': '11.5', 'font-weight': '800'
+    });
+    callout.textContent = isAll ? '↓ ちいさなてん！' : '↓ これが たいよう！';
+    sizeSvg.appendChild(callout);
+
+    sizeNoteBar.innerHTML = isAll
+      ? '💡 <strong>びっくりポイント：</strong> ベテルギウスは <ruby>太陽<rt>たいよう</rt></ruby>の <strong><ruby>直径<rt>ちょっけい</rt></ruby> やく760<ruby>倍<rt>ばい</rt></ruby></strong>（700〜1,000倍）！ この ず では <ruby>太陽<rt>たいよう</rt></ruby>が みえないくらい ちいさな てん に なっちゃうよ。（「リゲル〜太陽をアップ！」を おすと のこりの ほしも くわしく くらべられるよ！）'
+      : '🔍 <strong>アップ表示：</strong> 2ばんめに おおきい リゲル（やく79倍）でも、<ruby>太陽<rt>たいよう</rt></ruby>と くらべると こんなに おおきい！ オリオン<ruby>座<rt>ざ</rt></ruby>の ほしは、どれも うちゅうの なかで とくべつ 巨大な ほし ばかりなんだ。';
+  }
+
+  // ===== SELECT STAR =====
+  function selectStar(id) {
+    const star = starById[id];
+    if (!star) return;
+    state.selectedId = id;
+    state.visited.add(id);
+
+    detailOrb.style.background = `radial-gradient(circle at 35% 35%, #ffffff 0%, ${star.color} 45%, ${star.glow} 100%)`;
+    detailOrb.style.boxShadow = `0 0 22px ${star.glow}, 0 0 8px #ffffff`;
+    detailRank.textContent = star.rank === 1 ? '① いちばん ちかい！' : star.rank === 7 ? '⑦ いちばん とおい！' : `ちかい順 ${star.rank}ばんめ`;
+    detailPart.textContent = star.part;
+    detailType.textContent = star.type;
+    detailName.textContent = star.name;
+    detailMeaning.innerHTML = `🏷️ なまえの <ruby>意味<rt>いみ</rt></ruby>：<strong>${star.meaning}</strong>`;
+
+    detailLy.innerHTML = `やく ${star.ly.toLocaleString()} <ruby>光年<rt>こうねん</rt></ruby>`;
+    detailLySub.textContent = `ひかりで ${star.ly.toLocaleString()}ねん かかるよ`;
+    detailSize.textContent = star.sizeLabel;
+    detailSizeSub.textContent = star.sizeSub;
+    detailTemp.textContent = star.tempLabel;
+    detailTempSub.textContent = star.tempSub;
+    detailMag.textContent = star.magLabel;
+    detailMagSub.textContent = star.magSub;
+
+    detailCm.textContent = star.ly.toLocaleString();
+    detailMeter.textContent = `（${formatMeters(star.ly)}）`;
+    detailDiyQuick.textContent = `🛠️ こうさく用（${getScaleLabel()}）なら おくゆき ${formatWireCm(star.ly)}`;
+
+    analogyArt.innerHTML = ANALOGY_SVGS[star.analogyKey] || '';
+    analogyText.textContent = star.analogy;
+    if (star.rank === 1) {
+      analogyRatio.textContent = 'オリオンざの 7つの ほしの なかで いちばん ちかいよ！';
+    } else {
+      const ratio = (star.ly / 250).toFixed(1).replace(/\.0$/, '');
+      analogyRatio.textContent = `いちばん ちかい ベラトリックス の やく ${ratio}ばい の とおさ！`;
+    }
+
+    detailGauge.style.width = `${Math.max(8, (star.ly / 2000) * 100).toFixed(1)}%`;
+    detailTrivia.textContent = star.trivia;
+    detailParentTip.textContent = star.parentTip;
+
+    STARS.forEach(s => {
+      const node = svgStarNodes[s.id];
+      const isSelected = s.id === id;
+      node.selectedRing.setAttribute('opacity', isSelected ? '1' : '0');
+      node.labelBg.setAttribute('stroke', isSelected ? '#ffd859' : 'rgba(154, 198, 255, 0.35)');
+      node.labelBg.setAttribute('stroke-width', isSelected ? '2.2' : '1.2');
+      node.labelBg.setAttribute('fill', isSelected ? 'rgba(20, 44, 96, 0.96)' : 'rgba(8, 17, 40, 0.86)');
+      svgDropLines[s.id].setAttribute('stroke', isSelected ? '#ffd859' : 'rgba(125, 211, 252, 0.24)');
+      svgDropLines[s.id].setAttribute('stroke-width', isSelected ? '2.6' : '1.5');
+    });
+
+    starsLayer.appendChild(svgStarNodes[id].g);
+    updateStageByAngle(state.angle);
+    renderSizeComparison();
+
+    starChips.querySelectorAll('.star-chip').forEach(chip => {
+      chip.classList.toggle('active', chip.dataset.id === id);
+      chip.classList.toggle('visited', state.visited.has(chip.dataset.id));
+    });
+
+    const count = state.visited.size;
+    visitedCount.textContent = String(count);
+    if (count === STARS.length) {
+      progressPill.classList.add('complete');
+      completeBanner.classList.add('show');
+    }
+  }
+
+  // ===== DIY MODEL CALCULATOR & BLUEPRINT =====
+  function renderModelTab() {
+    const scaleLbl = getScaleLabel();
+    const isHuge = state.maxWireCm === 2000;
+    maxWireVal.textContent = isHuge ? '20m (2,000cm)' : `${state.maxWireCm} cm`;
+    if (!isHuge) maxWireSlider.value = String(state.maxWireCm);
+
+    scaleBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.maxcm) === state.maxWireCm);
+    });
+
+    scaleSummaryText.innerHTML = isHuge
+      ? `いまの <ruby>縮尺<rt>しゅくしゃく</rt></ruby>：<strong>1<ruby>光年<rt>こうねん</rt></ruby> ＝ 1cm</strong>（もしもの 巨大サイズ！ 体育館や 校庭で はかってみよう！）`
+      : `いまの <ruby>縮尺<rt>しゅくしゃく</rt></ruby>：<strong>${scaleLbl}</strong>（<ruby>板<rt>いた</rt></ruby>を したに <ruby>置<rt>お</rt></ruby>くときは、まえの <ruby>下<rt>した</rt></ruby>じき から この <strong>おくゆき(cm)</strong> の ばしょに <ruby>針金<rt>はりがね</rt></ruby>を たてよう！）`;
+
+    wireTableBody.innerHTML = STARS.map(star => `
+      <tr>
+        <td style="white-space:nowrap;">
+          <span style="display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:rgba(255,216,89,0.22); color:#ffe999; font-size:0.74rem; font-weight:900; margin-right:4px;">${star.rank}</span>
+          <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${star.color}; margin-right:4px; box-shadow:0 0 6px ${star.glow};"></span>
+          <strong>${star.name}</strong>
+          <div style="font-size:0.73rem; color:#9ec4f5; padding-left:26px;">${star.part}</div>
+        </td>
+        <td style="white-space:nowrap;">${star.ly.toLocaleString()}光年</td>
+        <td><span class="wire-cm-highlight">${formatWireCm(star.ly)}</span></td>
+        <td><span class="bead-tag">${star.beadIdea}</span></td>
+      </tr>
+    `).join('');
+
+    // Update quick badge on Tab 1 too
+    const sel = starById[state.selectedId];
+    if (sel) {
+      detailDiyQuick.textContent = `🛠️ こうさく用（${scaleLbl}）なら おくゆき ${formatWireCm(sel.ly)}`;
+    }
+
+    renderBlueprintSvg();
+    renderSummaryTable();
+  }
+
+  function renderBlueprintSvg() {
+    blueprintSvg.innerHTML = '';
+    const boardY = 300;
+    const boardX1 = 105, boardX2 = 515;
+
+    // Eye icon on left (front viewing position!)
+    const eyeG = createSvgEl('g', { transform: 'translate(42, 165)' });
+    eyeG.appendChild(createSvgEl('ellipse', { cx: '0', cy: '0', rx: '18', ry: '11', fill: '#e8f4ff', stroke: '#5ce1ff', 'stroke-width': '2' }));
+    eyeG.appendChild(createSvgEl('circle', { cx: '4', cy: '0', r: '6', fill: '#1d4ed8' }));
+    eyeG.appendChild(createSvgEl('circle', { cx: '6', cy: '-2', r: '2', fill: '#ffffff' }));
+    const eyeTxt = createSvgEl('text', { x: '0', y: '27', 'text-anchor': 'middle', fill: '#9beeff', 'font-size': '11.5', 'font-weight': '800' });
+    eyeTxt.textContent = 'まえから';
+    const eyeTxt2 = createSvgEl('text', { x: '0', y: '41', 'text-anchor': 'middle', fill: '#ffd859', 'font-size': '11', 'font-weight': '800' });
+    eyeTxt2.textContent = 'のぞくよ！';
+    eyeG.append(eyeTxt, eyeTxt2);
+    blueprintSvg.appendChild(eyeG);
+
+    // Transparent Underlay Sheet standing at front of board
+    blueprintSvg.appendChild(createSvgEl('rect', {
+      x: '98', y: '66', width: '10', height: String(boardY - 66), rx: '3',
+      fill: 'rgba(92, 225, 255, 0.3)', stroke: '#7dd3fc', 'stroke-width': '1.8'
+    }));
+    const sheetLbl = createSvgEl('text', {
+      x: '103', y: '50', 'text-anchor': 'middle', fill: '#9beeff', 'font-size': '11.5', 'font-weight': '800'
+    });
+    sheetLbl.textContent = 'とうめいの したじき';
+    blueprintSvg.appendChild(sheetLbl);
+
+    // Viewing cone lines
+    blueprintSvg.appendChild(createSvgEl('line', {
+      x1: '62', y1: '165', x2: '500', y2: '72',
+      stroke: 'rgba(255, 216, 89, 0.25)', 'stroke-width': '1.5', 'stroke-dasharray': '5 5'
+    }));
+    blueprintSvg.appendChild(createSvgEl('line', {
+      x1: '62', y1: '165', x2: '500', y2: '266',
+      stroke: 'rgba(255, 216, 89, 0.25)', 'stroke-width': '1.5', 'stroke-dasharray': '5 5'
+    }));
+
+    // Wooden Board / Box Lid Base
+    blueprintSvg.appendChild(createSvgEl('rect', {
+      x: String(boardX1 - 12), y: String(boardY), width: String(boardX2 - boardX1 + 24), height: '24', rx: '6',
+      fill: '#9c6644', stroke: '#ddb892', 'stroke-width': '2'
+    }));
+    const boardLbl = createSvgEl('text', {
+      x: '310', y: String(boardY + 16), 'text-anchor': 'middle', fill: '#fff8eb', 'font-size': '12.5', 'font-weight': '800'
+    });
+    boardLbl.textContent = 'いた（または はこの ふた）';
+    blueprintSvg.appendChild(boardLbl);
+
+    // Place the 7 stars on wires along depth X = 128..495
+    const yHeights = {
+      betelgeuse: 92,
+      bellatrix: 118,
+      mintaka: 162,
+      alnilam: 185,
+      alnitak: 208,
+      rigel: 240,
+      saiph: 258
+    };
+
+    STARS.forEach(star => {
+      const sx = 128 + (star.ly / 2000) * 365;
+      const sy = yHeights[star.id];
+      const beadR = star.magNum < 1.0 ? 10 : star.magNum < 1.8 ? 7.5 : 5.5;
+
+      // Vertical wire standing on board
+      blueprintSvg.appendChild(createSvgEl('line', {
+        x1: sx.toFixed(1), y1: String(boardY), x2: sx.toFixed(1), y2: sy.toFixed(1),
+        stroke: '#cbd5e1', 'stroke-width': '2.4'
+      }));
+
+      // Bead / Marble on top
+      blueprintSvg.appendChild(createSvgEl('circle', {
+        cx: sx.toFixed(1), cy: sy.toFixed(1), r: String(beadR),
+        fill: star.color, stroke: '#ffffff', 'stroke-width': '1.6'
+      }));
+
+      // Tiny rank number above bead
+      const nLbl = createSvgEl('text', {
+        x: sx.toFixed(1), y: (sy - beadR - 5).toFixed(1),
+        'text-anchor': 'middle', fill: '#ffd859', 'font-size': '10.5', 'font-weight': '900'
+      });
+      nLbl.textContent = `${star.rank}`;
+      blueprintSvg.appendChild(nLbl);
+    });
+
+    // Horizontal distance arrow under board
+    blueprintSvg.appendChild(createSvgEl('line', {
+      x1: '128', y1: '342', x2: '493', y2: '342',
+      stroke: '#ffd859', 'stroke-width': '2'
+    }));
+    const distLbl = createSvgEl('text', {
+      x: '310', y: '338', 'text-anchor': 'middle', fill: '#ffe999', 'font-size': '11.5', 'font-weight': '800'
+    });
+    distLbl.textContent = `← おくゆき：0 〜 ${formatWireCm(2000)}（ちきゅうから アルニラムまで） →`;
+    blueprintSvg.appendChild(distLbl);
+  }
+
+  // ===== TAB 4: SUMMARY TABLE =====
+  function renderSummaryTable() {
+    noteWireColHead.innerHTML = `工作おくゆき (${getScaleLabel()})`;
+    const list = [...STARS];
+    if (state.noteSort === 'distance') {
+      list.sort((a, b) => a.ly - b.ly);
+    } else if (state.noteSort === 'size') {
+      list.sort((a, b) => b.sizeSun - a.sizeSun);
+    } else if (state.noteSort === 'bright') {
+      list.sort((a, b) => a.magNum - b.magNum);
+    }
+
+    summaryTableBody.innerHTML = list.map((star, i) => `
+      <tr>
+        <td style="white-space:nowrap;">
+          <strong>${i + 1}. ${star.name}</strong>
+          <div style="font-size:0.75rem; color:#9ec4f5;">${star.part}</div>
+        </td>
+        <td>${star.meaning}</td>
+        <td><strong style="color:#ffd859;">${star.ly.toLocaleString()}光年</strong></td>
+        <td>${star.ly.toLocaleString()}cm<div style="font-size:0.75rem; color:#9beeff;">(${formatMeters(star.ly)})</div></td>
+        <td><strong style="color:#69f0ae;">${formatWireCm(star.ly)}</strong></td>
+        <td><strong style="color:#ff9c66;">${star.sizeLabel}</strong></td>
+        <td>
+          <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${star.color}; margin-right:4px;"></span>
+          ${star.tempLabel}
+        </td>
+        <td>${star.magLabel}</td>
+      </tr>
+    `).join('');
+  }
+
+  // ===== TAB SWITCHING =====
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    tabBtns.forEach(btn => {
+      const isAct = btn.dataset.tab === tabName;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    Object.entries(tabPanels).forEach(([key, el]) => {
+      el.classList.toggle('active', key === tabName);
+    });
+    if (tabName === 'stars') {
+      // Re-measure SVG pill widths once visible
+      updateStageByAngle(state.angle);
+      renderSizeComparison();
+    } else if (tabName === 'model') {
+      renderModelTab();
+    } else if (tabName === 'notes') {
+      renderSummaryTable();
+    }
+  }
+
+  // ===== EVENT LISTENERS =====
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  btnFront.addEventListener('click', () => animateToAngle(0));
+  btnSide.addEventListener('click', () => animateToAngle(90));
+
+  btnHunter.addEventListener('click', () => {
+    state.showHunter = !state.showHunter;
+    btnHunter.classList.toggle('is-on', state.showHunter);
+    btnHunter.setAttribute('aria-pressed', String(state.showHunter));
+    btnHunter.innerHTML = state.showHunter
+      ? '🛡️ オリオンの<ruby>絵<rt>え</rt></ruby> ON'
+      : '🛡️ オリオンの<ruby>絵<rt>え</rt></ruby> OFF';
+    updateStageByAngle(state.angle);
+  });
+
+  btnLines.addEventListener('click', () => {
+    state.showLines = !state.showLines;
+    btnLines.classList.toggle('is-on', state.showLines);
+    btnLines.setAttribute('aria-pressed', String(state.showLines));
+    btnLines.innerHTML = state.showLines
+      ? '〰️ <ruby>星座線<rt>せいざせん</rt></ruby> ON'
+      : '〰️ <ruby>星座線<rt>せいざせん</rt></ruby> OFF';
+    updateStageByAngle(state.angle);
+  });
+
+  btnOrderWalk.addEventListener('click', () => {
+    const idx = STARS.findIndex(s => s.id === state.selectedId);
+    const next = STARS[(idx + 1) % STARS.length];
+    selectStar(next.id);
+    if (state.angle < 75) animateToAngle(90);
+  });
+
+  sizeModeAll.addEventListener('click', () => { state.sizeMode = 'all'; renderSizeComparison(); });
+  sizeModeZoom.addEventListener('click', () => { state.sizeMode = 'zoom'; renderSizeComparison(); });
+
+  scaleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.maxWireCm = Number(btn.dataset.maxcm);
+      renderModelTab();
+    });
+  });
+
+  maxWireSlider.addEventListener('input', e => {
+    state.maxWireCm = Number(e.target.value);
+    renderModelTab();
+  });
+
+  sortBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.noteSort = btn.dataset.sort;
+      sortBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderSummaryTable();
+    });
+  });
+
+  helpBtn.addEventListener('click', () => {
+    helpModal.classList.add('open');
+    closeModalBtn.focus();
+  });
+  closeModalBtn.addEventListener('click', () => {
+    helpModal.classList.remove('open');
+    helpBtn.focus();
+  });
+  helpModal.addEventListener('click', e => {
+    if (e.target === helpModal) helpModal.classList.remove('open');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && helpModal.classList.contains('open')) {
+      helpModal.classList.remove('open');
+    }
+  });
+
+  // ===== INITIALIZE =====
+  buildBackgroundStars();
+  buildSideRulerAndGrid();
+  buildConstellationEdges();
+  buildStarsAndSideLines();
+  buildStarChips();
+  selectStar('betelgeuse');
+  updateStageByAngle(0);
+  renderModelTab();
+})();
+</script>
+</body>
+</html>

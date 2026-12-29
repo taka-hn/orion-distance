@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#19346e"/>
+      <stop offset="55%" stop-color="#0d1c42"/>
+      <stop offset="100%" stop-color="#050b1c"/>
+    </radialGradient>
+    <radialGradient id="nebula" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff78b8" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#6b8cff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9966" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#ff5e2b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ff5e2b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b8ebff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#48b8ff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#48b8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#ffd859" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffd859" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night Sky Background -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Outer Ring -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="rgba(125,211,252,0.18)" stroke-width="4" stroke-dasharray="10 10"/>
+
+  <!-- Background Tiny Stars -->
+  <g fill="#d9eeff" opacity="0.72">
+    <circle cx="92" cy="96" r="2.8"/>
+    <circle cx="426" cy="92" r="2.6"/>
+    <circle cx="436" cy="248" r="2.4"/>
+    <circle cx="76" cy="284" r="2.5"/>
+    <circle cx="110" cy="422" r="3"/>
+    <circle cx="418" cy="418" r="2.6"/>
+    <circle cx="268" cy="74" r="2.4"/>
+    <circle cx="196" cy="442" r="2"/>
+    <circle cx="336" cy="112" r="2"/>
+    <circle cx="144" cy="212" r="2"/>
+    <circle cx="384" cy="316" r="2.2"/>
+  </g>
+
+  <!-- Orion Nebula M42 Glow -->
+  <ellipse cx="246" cy="322" rx="46" ry="30" fill="url(#nebula)"/>
+
+  <!-- Constellation Lines -->
+  <g stroke="#8fd3ff" stroke-width="5.5" stroke-linecap="round" opacity="0.58">
+    <line x1="154" y1="126" x2="358" y2="146"/>
+    <line x1="154" y1="126" x2="206" y2="264"/>
+    <line x1="358" y1="146" x2="306" y2="238"/>
+    <line x1="206" y1="264" x2="256" y2="251"/>
+    <line x1="256" y1="251" x2="306" y2="238"/>
+    <line x1="206" y1="264" x2="174" y2="390"/>
+    <line x1="306" y1="238" x2="348" y2="376"/>
+    <line x1="174" y1="390" x2="348" y2="376"/>
+  </g>
+
+  <!-- Betelgeuse (Top-Left, Red Supergiant) -->
+  <circle cx="154" cy="126" r="56" fill="url(#glowRed)"/>
+  <circle cx="154" cy="126" r="22" fill="#ff8a5b" stroke="#fff4e6" stroke-width="3.5"/>
+  <circle cx="148" cy="120" r="6" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Bellatrix (Top-Right) -->
+  <circle cx="358" cy="146" r="38" fill="url(#glowBlue)"/>
+  <circle cx="358" cy="146" r="14" fill="#a8dcff" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Belt: Alnitak, Alnilam, Mintaka -->
+  <circle cx="206" cy="264" r="34" fill="url(#glowBlue)"/>
+  <circle cx="206" cy="264" r="13" fill="#b8e5ff" stroke="#ffffff" stroke-width="2.5"/>
+
+  <circle cx="256" cy="251" r="44" fill="url(#glowGold)"/>
+  <circle cx="256" cy="251" r="15.5" fill="#dcf4ff" stroke="#ffd859" stroke-width="3"/>
+
+  <circle cx="306" cy="238" r="34" fill="url(#glowBlue)"/>
+  <circle cx="306" cy="238" r="12.5" fill="#b5e3ff" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Saiph (Bottom-Left) -->
+  <circle cx="174" cy="390" r="34" fill="url(#glowBlue)"/>
+  <circle cx="174" cy="390" r="13" fill="#bfe4ff" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Rigel (Bottom-Right, Bright Blue Supergiant) -->
+  <circle cx="348" cy="376" r="54" fill="url(#glowBlue)"/>
+  <path d="M348 338 L354 370 L386 376 L354 382 L348 414 L342 382 L310 376 L342 370 Z" fill="#ffffff" opacity="0.62"/>
+  <circle cx="348" cy="376" r="20" fill="#d4f1ff" stroke="#ffffff" stroke-width="3.5"/>
+  <circle cx="342" cy="370" r="5.5" fill="#ffffff" opacity="0.95"/>
+</svg>

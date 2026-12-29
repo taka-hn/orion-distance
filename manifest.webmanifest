@@ -1,0 +1,32 @@
+{
+  "name": "オリオン座 自由研究ラボ",
+  "short_name": "オリオン座ラボ",
+  "description": "オリオン座の7つの星の距離・大きさ・神話・模型づくりを全画面の夜空で楽しく学べる自由研究アプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070f23",
+  "theme_color": "#0b1938",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

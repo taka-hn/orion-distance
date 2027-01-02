@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orion-distance-v2';
+const CACHE_NAME = 'orion-distance-v3';
 
 const APP_ASSETS = [
   './',

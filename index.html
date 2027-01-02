@@ -712,6 +712,26 @@
     border-radius: 14px;
     background: var(--glass-soft);
     border: 1.5px solid rgba(154, 198, 255, 0.2);
+    text-align: left;
+  }
+
+  .metric-tile-btn {
+    position: relative;
+    transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .metric-tile-btn:hover {
+    background: rgba(34, 68, 134, 0.85);
+    border-color: var(--accent-cyan);
+    transform: translateY(-1px);
+  }
+
+  .metric-jump {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #9beeff;
   }
 
   .metric-label {
@@ -1092,7 +1112,58 @@
   }
   .star-chip.visited .chip-check { opacity: 1; }
 
-  /* Size Comparison Modal */
+  /* Star Comparison Modal (Size / Brightness / Temperature) */
+  .compare-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(7, 16, 38, 0.86);
+    border: 1.5px solid var(--border-soft);
+  }
+  .compare-tab-btn {
+    min-height: 48px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1.3;
+    transition: all 0.18s ease;
+  }
+  .compare-tab-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+  .compare-tab-btn.active[data-compare="size"] {
+    background: linear-gradient(135deg, #ff8c42, #e85d04);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(255, 140, 66, 0.38);
+  }
+  .compare-tab-btn.active[data-compare="bright"] {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+    color: #091533;
+    box-shadow: 0 5px 15px rgba(255, 216, 89, 0.38);
+  }
+  .compare-tab-btn.active[data-compare="temp"] {
+    background: linear-gradient(135deg, #38bdf8, #ef4444);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.35);
+  }
+  .launcher-sub {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #9beeff;
+    margin-top: 1px;
+  }
   .size-header-row {
     display: flex;
     flex-wrap: wrap;
@@ -1631,6 +1702,9 @@
     .data-table th, .data-table td { padding: 7px 7px; }
     .temp-item { font-size: 0.73rem; padding: 7px 4px; }
     .myth-steps, .scale-picker { grid-template-columns: 1fr; }
+    .compare-tabs { gap: 5px; padding: 4px; margin-bottom: 10px; }
+    .compare-tab-btn { font-size: 0.76rem; padding: 6px 4px; min-height: 44px; gap: 3px; }
+    .launcher-sub { font-size: 0.58rem; }
   }
 
   @media (max-width: 600px) {
@@ -1693,8 +1767,8 @@
     <!-- ===== LEFT / BOTTOM-UPPER LAUNCHER BUTTONS ===== -->
     <nav class="side-dock" aria-label="じゆうけんきゅう の じょうほう メニュー">
       <button type="button" class="launcher-btn" data-modal="size">
-        <span class="launcher-emoji" aria-hidden="true">☀️</span>
-        <span class="launcher-label">おおきさ<br>くらべ</span>
+        <span class="launcher-emoji" aria-hidden="true">📊</span>
+        <span class="launcher-label">ほしくらべ<span class="launcher-sub">大･明･熱</span></span>
       </button>
       <button type="button" class="launcher-btn" data-modal="story">
         <span class="launcher-emoji" aria-hidden="true">📖</span>
@@ -1869,21 +1943,24 @@
             <div id="detailLy" class="metric-val highlight-yellow"></div>
             <div id="detailLySub" class="metric-sub"></div>
           </div>
-          <div class="metric-tile">
+          <button type="button" class="metric-tile metric-tile-btn" data-open-compare="size" title="おおきさくらべ を ひらく">
             <div class="metric-label">☀️ おおきさ（<ruby>太陽<rt>たいよう</rt></ruby>比）</div>
             <div id="detailSize" class="metric-val highlight-orange"></div>
             <div id="detailSizeSub" class="metric-sub"></div>
-          </div>
-          <div class="metric-tile">
+            <span class="metric-jump">くらべる →</span>
+          </button>
+          <button type="button" class="metric-tile metric-tile-btn" data-open-compare="temp" title="あつさくらべ を ひらく">
             <div class="metric-label">🌡️ <ruby>表面<rt>ひょうめん</rt></ruby>の <ruby>温度<rt>おんど</rt></ruby></div>
             <div id="detailTemp" class="metric-val highlight-cyan"></div>
             <div id="detailTempSub" class="metric-sub"></div>
-          </div>
-          <div class="metric-tile">
+            <span class="metric-jump">くらべる →</span>
+          </button>
+          <button type="button" class="metric-tile metric-tile-btn" data-open-compare="bright" title="あかるさくらべ を ひらく">
             <div class="metric-label">✨ あかるさ（<ruby>等級<rt>とうきゅう</rt></ruby>）</div>
             <div id="detailMag" class="metric-val"></div>
             <div id="detailMagSub" class="metric-sub"></div>
-          </div>
+            <span class="metric-jump">くらべる →</span>
+          </button>
         </div>
 
         <div class="model-box">
@@ -1981,26 +2058,39 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: SIZE COMPARISON ==================== -->
+  <!-- ==================== MODAL: STAR COMPARISON (SIZE / BRIGHTNESS / TEMP) ==================== -->
   <div id="modal-size" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle">
     <div class="modal-card wide">
       <div class="modal-header">
-        <h2 id="sizeModalTitle" class="modal-title">☀️ <ruby>太陽<rt>たいよう</rt></ruby>と 7つの ほしの「おおきさくらべ」</h2>
+        <h2 id="sizeModalTitle" class="modal-title">📊 7つの ほし くらべてみよう！</h2>
         <button type="button" class="close-circle-btn" data-close-modal aria-label="とじる">×</button>
       </div>
       <div class="modal-scroll">
+        <!-- 3 Comparison Tabs -->
+        <div class="compare-tabs" role="tablist" aria-label="くらべる テーマ">
+          <button type="button" class="compare-tab-btn active" role="tab" aria-selected="true" data-compare="size">
+            <span>☀️</span><span>おおきさ</span>
+          </button>
+          <button type="button" class="compare-tab-btn" role="tab" aria-selected="false" data-compare="bright">
+            <span>✨</span><span>あかるさ</span>
+          </button>
+          <button type="button" class="compare-tab-btn" role="tab" aria-selected="false" data-compare="temp">
+            <span>🔥</span><span>あつさ</span>
+          </button>
+        </div>
+
         <div class="size-header-row">
-          <p class="section-lead" style="margin:0;">
+          <p id="compareLead" class="section-lead" style="margin:0; flex: 1 1 260px;">
             オリオン<ruby>座<rt>ざ</rt></ruby>の ほしは どれも <ruby>太陽<rt>たいよう</rt></ruby>より ずっと おおきいんだ！ ほしを タップすると くわしい カードが みられるよ。
           </p>
-          <div class="size-mode-btns" role="group" aria-label="おおきさくらべ の 表示きりかえ">
-            <button type="button" id="sizeModeAll" class="preset-btn active">🟠 ぜんぶ（ベテルギウス入り）</button>
-            <button type="button" id="sizeModeZoom" class="preset-btn">🔍 リゲル〜<ruby>太陽<rt>たいよう</rt></ruby>を アップ！</button>
+          <div class="size-mode-btns" role="group" aria-label="表示モード きりかえ">
+            <button type="button" id="compareSubBtnA" class="preset-btn active"></button>
+            <button type="button" id="compareSubBtnB" class="preset-btn"></button>
           </div>
         </div>
 
         <div class="size-svg-wrap">
-          <svg id="sizeSvg" viewBox="0 0 920 265" role="img" aria-label="たいようと オリオンざの 7つの ほしの おおきさくらべ"></svg>
+          <svg id="sizeSvg" viewBox="0 0 920 280" role="img" aria-label="オリオンざの 7つの ほし の くらべず"></svg>
         </div>
 
         <div id="sizeNoteBar" class="size-note-bar"></div>
@@ -2482,6 +2572,8 @@
       magNum: 1.64,
       magLabel: '2等星 (1.64)',
       magSub: '1等星に とてもちかい あかるさ',
+      lumSun: 9000,
+      lumLabel: 'やく9,000ばい',
       color: '#a8dcff',
       glow: '#52b8ff',
       radius: 11.5,
@@ -2511,6 +2603,8 @@
       magNum: 0.45,
       magLabel: '1等星 (0.0〜1.6)',
       magSub: 'あかるさが かわる「変光星」',
+      lumSun: 100000,
+      lumLabel: 'やく10まんばい',
       color: '#ff8a5b',
       glow: '#ff5226',
       radius: 16.5,
@@ -2540,6 +2634,8 @@
       magNum: 2.06,
       magLabel: '2等星 (2.06)',
       magSub: 'すこし おちついた 2等星',
+      lumSun: 180000,
+      lumLabel: 'やく18まんばい',
       color: '#bfe4ff',
       glow: '#6cc4ff',
       radius: 11,
@@ -2569,6 +2665,8 @@
       magNum: 2.23,
       magLabel: '2等星 (2.23)',
       magSub: 'みつぼし の なかで 3ばんめ',
+      lumSun: 190000,
+      lumLabel: 'やく19まんばい',
       color: '#b5e3ff',
       glow: '#5bc0ff',
       radius: 11,
@@ -2598,6 +2696,8 @@
       magNum: 1.77,
       magLabel: '2等星 (1.77)',
       magSub: 'あかるめの 2等星',
+      lumSun: 250000,
+      lumLabel: 'やく25まんばい',
       color: '#b8e5ff',
       glow: '#5ac2ff',
       radius: 11.8,
@@ -2627,6 +2727,8 @@
       magNum: 0.13,
       magLabel: '1等星 (0.13)',
       magSub: 'オリオン座で いちばん あかるい！',
+      lumSun: 90000,
+      lumLabel: 'やく9まんばい',
       color: '#d4f1ff',
       glow: '#70d2ff',
       radius: 16.5,
@@ -2656,6 +2758,8 @@
       magNum: 1.69,
       magLabel: '2等星 (1.69)',
       magSub: 'みつぼし の なかで いちばん あかるい',
+      lumSun: 380000,
+      lumLabel: 'やく38まんばい',
       color: '#cceeff',
       glow: '#5ed4ff',
       radius: 13.5,
@@ -2774,7 +2878,10 @@
     angle: 0,             // 0 (front) .. 90 (side)
     showLines: true,
     showHunter: true,
-    sizeMode: 'all',
+    compareTab: 'size',   // 'size' | 'bright' | 'temp'
+    sizeMode: 'all',      // 'all' | 'zoom'
+    brightMode: 'sky',    // 'sky' | 'power'
+    tempMode: 'all',      // 'all' | 'zoom'
     maxWireCm: 20,
     noteSort: 'distance',
     visited: loadVisited(),
@@ -3090,8 +3197,11 @@
   const detailParentTipDetails = document.getElementById('detailParentTipDetails');
 
   const starChips = document.getElementById('starChips');
-  const sizeModeAll = document.getElementById('sizeModeAll');
-  const sizeModeZoom = document.getElementById('sizeModeZoom');
+  const sizeModalTitle = document.getElementById('sizeModalTitle');
+  const compareTabBtns = document.querySelectorAll('.compare-tab-btn');
+  const compareLead = document.getElementById('compareLead');
+  const compareSubBtnA = document.getElementById('compareSubBtnA');
+  const compareSubBtnB = document.getElementById('compareSubBtnB');
   const sizeSvg = document.getElementById('sizeSvg');
   const sizeNoteBar = document.getElementById('sizeNoteBar');
 
@@ -3591,13 +3701,48 @@
     openStarDrawer(next.id);
   });
 
-  // ===== SIZE COMPARISON SVG =====
+  // ===== STAR COMPARISON SVG (SIZE / BRIGHTNESS / TEMPERATURE) =====
   function renderSizeComparison() {
     sizeSvg.innerHTML = '';
-    const isAll = state.sizeMode === 'all';
-    sizeModeAll.classList.toggle('active', isAll);
-    sizeModeZoom.classList.toggle('active', !isAll);
+    const tab = state.compareTab;
 
+    compareTabBtns.forEach(btn => {
+      const active = btn.dataset.compare === tab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (tab === 'size') {
+      sizeModalTitle.innerHTML = '☀️ <ruby>太陽<rt>たいよう</rt></ruby>と 7つの ほしの「おおきさくらべ」';
+      compareLead.innerHTML = 'オリオン<ruby>座<rt>ざ</rt></ruby>の ほしは どれも <ruby>太陽<rt>たいよう</rt></ruby>より ずっと おおきいんだ！ ほしを タップすると くわしい カードが みられるよ。';
+      compareSubBtnA.innerHTML = '🟠 ぜんぶ（ベテルギウス入り）';
+      compareSubBtnB.innerHTML = '🔍 リゲル〜<ruby>太陽<rt>たいよう</rt></ruby>を アップ！';
+      const isAll = state.sizeMode === 'all';
+      compareSubBtnA.classList.toggle('active', isAll);
+      compareSubBtnB.classList.toggle('active', !isAll);
+      renderSizeSvg(isAll);
+    } else if (tab === 'bright') {
+      sizeModalTitle.innerHTML = '✨ 7つの ほしの「あかるさくらべ」';
+      compareLead.innerHTML = '「よぞらから みた あかるさ」と「ほんとうの パワー」は じつは ぜんぜん ちがうんだよ！ ほしを タップして たしかめよう。';
+      compareSubBtnA.innerHTML = '👀 よぞらの あかるさ（<ruby>等級<rt>とうきゅう</rt></ruby>）';
+      compareSubBtnB.innerHTML = '⚡ ほんとうの パワー（<ruby>太陽<rt>たいよう</rt></ruby>比）';
+      const isSky = state.brightMode === 'sky';
+      compareSubBtnA.classList.toggle('active', isSky);
+      compareSubBtnB.classList.toggle('active', !isSky);
+      renderBrightSvg(isSky);
+    } else {
+      sizeModalTitle.innerHTML = '🔥 7つの ほしと <ruby>太陽<rt>たいよう</rt></ruby>の「あつさくらべ」';
+      compareLead.innerHTML = 'ほしの <ruby>色<rt>いろ</rt></ruby>と あつさ（<ruby>表面温度<rt>ひょうめんおんど</rt></ruby>）を くらべてみよう！ あかい ほし と あおじろい ほし、どっちが あついかな？';
+      compareSubBtnA.innerHTML = '🔥 ぜんぶ（30,000℃まで）';
+      compareSubBtnB.innerHTML = '🌡️ <ruby>身近<rt>みぢか</rt></ruby>な <ruby>火<rt>ひ</rt></ruby>・ようがん と くらべる';
+      const isAll = state.tempMode === 'all';
+      compareSubBtnA.classList.toggle('active', isAll);
+      compareSubBtnB.classList.toggle('active', !isAll);
+      renderTempSvg(isAll);
+    }
+  }
+
+  function renderSizeSvg(isAll) {
     const items = isAll
       ? [
           starById.betelgeuse,
@@ -3619,9 +3764,9 @@
           { id: 'sun', name: 'たいよう', sizeSun: 1, color: '#ffe566', glow: '#f59f00' }
         ];
 
-    const baselineY = 200;
+    const baselineY = 212;
     const maxSun = isAll ? 760 : 79;
-    const maxR = isAll ? 96 : 82;
+    const maxR = isAll ? 98 : 84;
 
     sizeSvg.appendChild(createSvgEl('line', {
       x1: '24', y1: String(baselineY), x2: '896', y2: String(baselineY),
@@ -3655,14 +3800,14 @@
       }));
 
       const nameLbl = createSvgEl('text', {
-        x: cx, y: String(baselineY + 24), 'text-anchor': 'middle',
+        x: cx, y: String(baselineY + 25), 'text-anchor': 'middle',
         fill: isSelected ? '#ffd859' : '#f0f7ff', 'font-size': '13', 'font-weight': '800'
       });
       nameLbl.textContent = item.name;
       g.appendChild(nameLbl);
 
       const multLbl = createSvgEl('text', {
-        x: cx, y: String(baselineY + 43), 'text-anchor': 'middle',
+        x: cx, y: String(baselineY + 45), 'text-anchor': 'middle',
         fill: item.id === 'sun' ? '#ffe566' : '#9beeff', 'font-size': '11.5', 'font-weight': '700'
       });
       multLbl.textContent = item.id === 'sun' ? '1ばい' : `やく${item.sizeSun}ばい`;
@@ -3679,7 +3824,7 @@
 
     const sunX = xs[xs.length - 1];
     const callout = createSvgEl('text', {
-      x: sunX, y: '150', 'text-anchor': 'middle',
+      x: sunX, y: '162', 'text-anchor': 'middle',
       fill: '#ffe566', 'font-size': '11.5', 'font-weight': '800'
     });
     callout.textContent = isAll ? '↓ ちいさなてん！' : '↓ これが たいよう！';
@@ -3688,6 +3833,338 @@
     sizeNoteBar.innerHTML = isAll
       ? '💡 <strong>びっくりポイント：</strong> <ruby>太陽<rt>たいよう</rt></ruby>の なかには <ruby>地球<rt>ちきゅう</rt></ruby>が <strong>やく130まんこ</strong> も はいるのに、ベテルギウスは その<ruby>太陽<rt>たいよう</rt></ruby>の <strong><ruby>直径<rt>ちょっけい</rt></ruby> やく760<ruby>倍<rt>ばい</rt></ruby></strong>（700〜1,000倍）！ もし<ruby>太陽<rt>たいよう</rt></ruby>の ばしょに おくと、<ruby>地球<rt>ちきゅう</rt></ruby>も <ruby>火星<rt>かせい</rt></ruby>も <ruby>木星<rt>もくせい</rt></ruby>まで すっぽり のみこんで しまうよ！'
       : '🔍 <strong>アップ表示：</strong> 2ばんめに おおきい リゲル（やく79倍）でも、<ruby>太陽<rt>たいよう</rt></ruby>と くらべると こんなに おおきい！ オリオン<ruby>座<rt>ざ</rt></ruby>の ほしは、どれも うちゅうの なかで とくべつ 巨大な ほし ばかりなんだ。';
+  }
+
+  function renderBrightSvg(isSky) {
+    const baselineY = 212;
+    if (isSky) {
+      // Apparent brightness (Magnitude: smaller is brighter)
+      const list = [...STARS].sort((a, b) => a.magNum - b.magNum);
+      const xs = [90, 212, 336, 460, 584, 708, 830];
+
+      // Subtle guide banner
+      const topLbl = createSvgEl('text', {
+        x: '460', y: '24', 'text-anchor': 'middle', fill: '#ffe999', 'font-size': '12.5', 'font-weight': '800'
+      });
+      topLbl.textContent = '← よぞらで あかるく みえる（等級の すうじが ちいさい！）　　すこし ひかえめ →';
+      sizeSvg.appendChild(topLbl);
+
+      // Divider between 1st-mag and 2nd-mag stars
+      sizeSvg.appendChild(createSvgEl('line', {
+        x1: '274', y1: '40', x2: '274', y2: '204',
+        stroke: 'rgba(255, 216, 89, 0.4)', 'stroke-width': '1.6', 'stroke-dasharray': '5 5'
+      }));
+      const lbl1 = createSvgEl('text', {
+        x: '151', y: '50', 'text-anchor': 'middle', fill: '#ffd859', 'font-size': '12', 'font-weight': '900'
+      });
+      lbl1.textContent = '★ 1とうせい（とくに あかるい！）';
+      sizeSvg.appendChild(lbl1);
+      const lbl2 = createSvgEl('text', {
+        x: '584', y: '50', 'text-anchor': 'middle', fill: '#9beeff', 'font-size': '12', 'font-weight': '800'
+      });
+      lbl2.textContent = '✦ 2とうせい';
+      sizeSvg.appendChild(lbl2);
+
+      sizeSvg.appendChild(createSvgEl('line', {
+        x1: '24', y1: String(baselineY), x2: '896', y2: String(baselineY),
+        stroke: 'rgba(154, 198, 255, 0.22)', 'stroke-width': '1.5', 'stroke-dasharray': '4 5'
+      }));
+
+      list.forEach((star, idx) => {
+        const cx = xs[idx];
+        const cy = 123;
+        // Relative flux compared to Mintaka (2.23): 2.512^(2.23 - mag)
+        const flux = Math.pow(2.512, 2.23 - star.magNum);
+        const haloR = 15 + Math.sqrt(flux) * 15;
+        const coreR = 7 + Math.sqrt(flux) * 4.8;
+        const rayLen = 12 + Math.sqrt(flux) * 17.5;
+        const isSelected = star.id === state.selectedId;
+
+        const g = createSvgEl('g', { style: 'cursor:pointer;' });
+        if (isSelected) {
+          g.appendChild(createSvgEl('circle', {
+            cx, cy, r: (coreR + 13).toFixed(1),
+            fill: 'none', stroke: '#ffd859', 'stroke-width': '2.5', 'stroke-dasharray': '5 4'
+          }));
+        }
+
+        // Soft outer glow
+        g.appendChild(createSvgEl('circle', {
+          cx, cy, r: haloR.toFixed(1), fill: star.glow, opacity: '0.24'
+        }));
+        g.appendChild(createSvgEl('circle', {
+          cx, cy, r: (haloR * 0.62).toFixed(1), fill: star.glow, opacity: '0.35'
+        }));
+
+        // 4-point diffraction spikes (plus diagonal spikes for 1st-mag stars)
+        const spikeW = Math.max(2.2, coreR * 0.24);
+        const path4 = `M ${cx} ${cy - rayLen} L ${cx + spikeW} ${cy - spikeW} L ${cx + rayLen} ${cy} L ${cx + spikeW} ${cy + spikeW} L ${cx} ${cy + rayLen} L ${cx - spikeW} ${cy + spikeW} L ${cx - rayLen} ${cy} L ${cx - spikeW} ${cy - spikeW} Z`;
+        g.appendChild(createSvgEl('path', { d: path4, fill: '#ffffff', opacity: star.magNum < 1 ? '0.86' : '0.62' }));
+
+        if (star.magNum < 1) {
+          const dLen = rayLen * 0.62;
+          const dw = spikeW * 0.85;
+          const diag = `M ${cx - dLen * 0.7} ${cy - dLen * 0.7} L ${cx + dw} ${cy - dw} L ${cx + dLen * 0.7} ${cy + dLen * 0.7} L ${cx - dw} ${cy + dw} Z M ${cx + dLen * 0.7} ${cy - dLen * 0.7} L ${cx + dw} ${cy + dw} L ${cx - dLen * 0.7} ${cy + dLen * 0.7} L ${cx - dw} ${cy - dw} Z`;
+          g.appendChild(createSvgEl('path', { d: diag, fill: star.color, opacity: '0.52' }));
+        }
+
+        // Core orb
+        g.appendChild(createSvgEl('circle', {
+          cx, cy, r: coreR.toFixed(1), fill: star.color, stroke: '#ffffff', 'stroke-width': '1.8'
+        }));
+        g.appendChild(createSvgEl('circle', {
+          cx: (cx - coreR * 0.26).toFixed(1), cy: (cy - coreR * 0.26).toFixed(1),
+          r: Math.max(2.2, coreR * 0.28).toFixed(1), fill: '#ffffff', opacity: '0.94'
+        }));
+
+        // Rank pill above baseline
+        const magBadge = createSvgEl('text', {
+          x: cx, y: '196', 'text-anchor': 'middle',
+          fill: star.magNum < 1 ? '#ffd859' : '#c9e6ff', 'font-size': '11.5', 'font-weight': '800'
+        });
+        magBadge.textContent = star.id === 'betelgeuse' ? '0.0〜1.6とう' : `${star.magNum.toFixed(2)}とう`;
+        g.appendChild(magBadge);
+
+        const nameLbl = createSvgEl('text', {
+          x: cx, y: String(baselineY + 25), 'text-anchor': 'middle',
+          fill: isSelected ? '#ffd859' : '#f0f7ff', 'font-size': '13', 'font-weight': '800'
+        });
+        nameLbl.textContent = star.name;
+        g.appendChild(nameLbl);
+
+        const subLbl = createSvgEl('text', {
+          x: cx, y: String(baselineY + 45), 'text-anchor': 'middle',
+          fill: '#9beeff', 'font-size': '11', 'font-weight': '700'
+        });
+        subLbl.textContent = star.rank === 7 ? '2,000光年でも2等!' : `${star.ly.toLocaleString()}光年`;
+        g.appendChild(subLbl);
+
+        g.addEventListener('click', () => {
+          closeAllModals();
+          openStarDrawer(star.id);
+        });
+        sizeSvg.appendChild(g);
+      });
+
+      sizeNoteBar.innerHTML = '💡 <strong>びっくりポイント：</strong> オリオン<ruby>座<rt>ざ</rt></ruby>で いちばん あかるく みえるのは <strong>リゲル（0.13とう）</strong>！ 1とうせい は 2とうせい より <strong>やく2.5ばい</strong> あかるいよ。つぎは「⚡ ほんとうの パワー」を おして、おなじ きょりに ならべた ときの びっくりな ちがい を みてみよう！';
+    } else {
+      // Intrinsic Luminosity (Solar Luminosities)
+      const list = [...STARS].sort((a, b) => b.lumSun - a.lumSun);
+      list.push({ id: 'sun', name: 'たいよう', lumSun: 1, lumLabel: '1ばい', color: '#ffe566', glow: '#f59f00' });
+
+      const xs = [110, 214, 318, 422, 526, 630, 734, 838];
+      const maxLum = 400000;
+      const topY = 44;
+      const chartH = baselineY - topY;
+
+      // Grid lines
+      [100000, 200000, 300000, 400000].forEach(val => {
+        const y = baselineY - (val / maxLum) * chartH;
+        sizeSvg.appendChild(createSvgEl('line', {
+          x1: '68', y1: y.toFixed(1), x2: '896', y2: y.toFixed(1),
+          stroke: 'rgba(154, 198, 255, 0.14)', 'stroke-width': '1.2', 'stroke-dasharray': '4 5'
+        }));
+        const gl = createSvgEl('text', {
+          x: '10', y: (y + 4).toFixed(1), 'text-anchor': 'start',
+          fill: 'rgba(180, 215, 255, 0.65)', 'font-size': '10.5', 'font-weight': '700'
+        });
+        gl.textContent = `${val / 10000}万倍`;
+        sizeSvg.appendChild(gl);
+      });
+
+      sizeSvg.appendChild(createSvgEl('line', {
+        x1: '24', y1: String(baselineY), x2: '896', y2: String(baselineY),
+        stroke: 'rgba(154, 198, 255, 0.3)', 'stroke-width': '1.5'
+      }));
+
+      list.forEach((item, idx) => {
+        const cx = xs[idx];
+        const barH = item.id === 'sun' ? 4 : Math.max(10, (item.lumSun / maxLum) * chartH);
+        const topBarY = baselineY - barH;
+        const isSelected = item.id === state.selectedId;
+
+        const g = createSvgEl('g', { style: item.id === 'sun' ? '' : 'cursor:pointer;' });
+
+        // Glowing light pillar
+        g.appendChild(createSvgEl('rect', {
+          x: String(cx - 18), y: topBarY.toFixed(1), width: '36', height: barH.toFixed(1), rx: '12',
+          fill: item.glow, opacity: '0.26'
+        }));
+        g.appendChild(createSvgEl('rect', {
+          x: String(cx - 11), y: topBarY.toFixed(1), width: '22', height: barH.toFixed(1), rx: '9',
+          fill: item.color, opacity: '0.88', stroke: isSelected ? '#ffd859' : '#ffffff', 'stroke-width': isSelected ? '2.5' : '1.2'
+        }));
+
+        // Star orb on top
+        const orbR = item.id === 'sun' ? 4.5 : 10;
+        if (isSelected) {
+          g.appendChild(createSvgEl('circle', {
+            cx, cy: topBarY.toFixed(1), r: String(orbR + 7),
+            fill: 'none', stroke: '#ffd859', 'stroke-width': '2.4', 'stroke-dasharray': '5 4'
+          }));
+        }
+        g.appendChild(createSvgEl('circle', {
+          cx, cy: topBarY.toFixed(1), r: String(orbR),
+          fill: item.color, stroke: '#ffffff', 'stroke-width': '1.6'
+        }));
+
+        // Value above pillar
+        const valLbl = createSvgEl('text', {
+          x: cx, y: (topBarY - (item.id === 'sun' ? 14 : 18)).toFixed(1), 'text-anchor': 'middle',
+          fill: item.id === 'sun' ? '#ffe566' : '#ffe999', 'font-size': '11.5', 'font-weight': '900'
+        });
+        valLbl.textContent = item.id === 'sun' ? '↓ 1ばい!' : item.lumLabel;
+        g.appendChild(valLbl);
+
+        const nameLbl = createSvgEl('text', {
+          x: cx, y: String(baselineY + 25), 'text-anchor': 'middle',
+          fill: isSelected ? '#ffd859' : '#f0f7ff', 'font-size': '12.5', 'font-weight': '800'
+        });
+        nameLbl.textContent = item.name;
+        g.appendChild(nameLbl);
+
+        const subLbl = createSvgEl('text', {
+          x: cx, y: String(baselineY + 45), 'text-anchor': 'middle',
+          fill: '#9beeff', 'font-size': '10.8', 'font-weight': '700'
+        });
+        subLbl.textContent = item.id === 'sun' ? '(きじゅん)' : `よぞら:${item.magNum < 1 ? '1等星' : '2等星'}`;
+        g.appendChild(subLbl);
+
+        if (item.id !== 'sun') {
+          g.addEventListener('click', () => {
+            closeAllModals();
+            openStarDrawer(item.id);
+          });
+        }
+        sizeSvg.appendChild(g);
+      });
+
+      sizeNoteBar.innerHTML = '⚡ <strong>だいぎゃくてん！：</strong> 夜空では 2とうせいの <strong>アルニラム</strong> が、ほんとうの パワーでは なんと <strong><ruby>太陽<rt>たいよう</rt></ruby>の やく38まん倍</strong> で ぶっちぎり No.1！ すごく とおく（2,000光年）に あるから ひかえめに 見えていたんだね。（※サイフも 紫外線が おおく ほんとうは 超パワフル！）';
+    }
+  }
+
+  function renderTempSvg(isAll) {
+    const baselineY = 212;
+    const topY = 44;
+    const chartH = baselineY - topY;
+
+    const items = isAll
+      ? [
+          starById.mintaka,
+          starById.alnitak,
+          starById.alnilam,
+          starById.saiph,
+          starById.bellatrix,
+          starById.rigel,
+          { id: 'sun', name: 'たいよう', temp: 5500, color: '#ffe566', glow: '#f59f00', sub: 'きいろ' },
+          starById.betelgeuse
+        ]
+      : [
+          starById.rigel,
+          { id: 'sun', name: 'たいよう', temp: 5500, color: '#ffe566', glow: '#f59f00', sub: 'きいろ' },
+          starById.betelgeuse,
+          { id: 'gas', name: 'ガスコンロ', temp: 1700, color: '#60a5fa', glow: '#2563eb', sub: '青い火' },
+          { id: 'lava', name: 'ようがん', temp: 1100, color: '#fb7185', glow: '#e11d48', sub: '火山の岩' }
+        ];
+
+    const maxTemp = isAll ? 32000 : 13000;
+    const gridVals = isAll ? [10000, 20000, 30000] : [3000, 6000, 9000, 12000];
+    const xs = isAll
+      ? [110, 214, 318, 422, 526, 630, 734, 838]
+      : [148, 310, 472, 634, 796];
+
+    gridVals.forEach(val => {
+      const y = baselineY - (val / maxTemp) * chartH;
+      sizeSvg.appendChild(createSvgEl('line', {
+        x1: '68', y1: y.toFixed(1), x2: '896', y2: y.toFixed(1),
+        stroke: 'rgba(154, 198, 255, 0.15)', 'stroke-width': '1.2', 'stroke-dasharray': '4 5'
+      }));
+      const gl = createSvgEl('text', {
+        x: '10', y: (y + 4).toFixed(1), 'text-anchor': 'start',
+        fill: 'rgba(180, 215, 255, 0.65)', 'font-size': '10.5', 'font-weight': '700'
+      });
+      gl.textContent = `${val.toLocaleString()}℃`;
+      sizeSvg.appendChild(gl);
+    });
+
+    sizeSvg.appendChild(createSvgEl('line', {
+      x1: '24', y1: String(baselineY), x2: '896', y2: String(baselineY),
+      stroke: 'rgba(154, 198, 255, 0.3)', 'stroke-width': '1.5'
+    }));
+
+    items.forEach((item, idx) => {
+      const cx = xs[idx];
+      const barH = Math.max(14, (item.temp / maxTemp) * chartH);
+      const topBarY = baselineY - barH;
+      const isStar = Boolean(starById[item.id]);
+      const isSelected = item.id === state.selectedId;
+
+      const g = createSvgEl('g', { style: isStar ? 'cursor:pointer;' : '' });
+
+      // Thermometer tube outline
+      g.appendChild(createSvgEl('rect', {
+        x: String(cx - 13), y: String(topY), width: '26', height: String(chartH), rx: '13',
+        fill: 'rgba(255, 255, 255, 0.05)', stroke: 'rgba(154, 198, 255, 0.2)', 'stroke-width': '1.2'
+      }));
+
+      // Mercury / Plasma fill
+      g.appendChild(createSvgEl('rect', {
+        x: String(cx - 10), y: topBarY.toFixed(1), width: '20', height: barH.toFixed(1), rx: '10',
+        fill: item.color, opacity: '0.9'
+      }));
+
+      // Glow & Star orb at top of fill
+      g.appendChild(createSvgEl('circle', {
+        cx, cy: topBarY.toFixed(1), r: '16', fill: item.glow, opacity: '0.32'
+      }));
+      if (isSelected) {
+        g.appendChild(createSvgEl('circle', {
+          cx, cy: topBarY.toFixed(1), r: '16',
+          fill: 'none', stroke: '#ffd859', 'stroke-width': '2.5', 'stroke-dasharray': '5 4'
+        }));
+      }
+      g.appendChild(createSvgEl('circle', {
+        cx, cy: topBarY.toFixed(1), r: '9.5',
+        fill: item.color, stroke: '#ffffff', 'stroke-width': '1.6'
+      }));
+
+      // Temperature value
+      const tempLbl = createSvgEl('text', {
+        x: cx, y: (topBarY - 16).toFixed(1), 'text-anchor': 'middle',
+        fill: item.temp >= 20000 ? '#bdf4ff' : item.temp >= 5000 ? '#ffe999' : '#ffb494',
+        'font-size': '11.5', 'font-weight': '900'
+      });
+      tempLbl.textContent = `${item.temp.toLocaleString()}℃`;
+      g.appendChild(tempLbl);
+
+      const nameLbl = createSvgEl('text', {
+        x: cx, y: String(baselineY + 25), 'text-anchor': 'middle',
+        fill: isSelected ? '#ffd859' : '#f0f7ff', 'font-size': '12.5', 'font-weight': '800'
+      });
+      nameLbl.textContent = item.name;
+      g.appendChild(nameLbl);
+
+      const subLbl = createSvgEl('text', {
+        x: cx, y: String(baselineY + 45), 'text-anchor': 'middle',
+        fill: '#9beeff', 'font-size': '10.8', 'font-weight': '700'
+      });
+      subLbl.textContent = item.sub
+        ? item.sub
+        : item.temp >= 10000 ? 'あおじろい' : 'あかオレンジ';
+      g.appendChild(subLbl);
+
+      if (isStar) {
+        g.addEventListener('click', () => {
+          closeAllModals();
+          openStarDrawer(item.id);
+        });
+      }
+      sizeSvg.appendChild(g);
+    });
+
+    sizeNoteBar.innerHTML = isAll
+      ? '🔥 <strong>びっくりポイント：</strong> 「あかい ほし のほうが あつそう！」と おもいがち だけど、じつは <strong>ぎゃく</strong>！ あおじろい <strong>ミンタカ・アルニタク（やく29,500℃）</strong>は <ruby>太陽<rt>たいよう</rt></ruby>の 5ばい以上も あつくて、あかい <strong>ベテルギウス（やく3,300℃）</strong>が いちばん ひくいんだよ！'
+      : '🌋 <strong>身近な火と くらべよう：</strong> オリオン<ruby>座<rt>ざ</rt></ruby>で いちばん 温度が ひくい ベテルギウス（やく3,300℃）でも、火山の <strong>ようがん（やく1,100℃）の 3ばい</strong>、ガスコンロの <strong>青い火（やく1,700℃）の 約2ばい</strong>も あついんだ！';
   }
 
   // ===== DIY MODEL CALCULATOR & BLUEPRINT =====
@@ -3878,8 +4355,35 @@
     showToast(state.soundOn ? '🔊 おと ON に したよ！' : '🔇 おと OFF に したよ', 1800);
   });
 
-  sizeModeAll.addEventListener('click', () => { state.sizeMode = 'all'; renderSizeComparison(); });
-  sizeModeZoom.addEventListener('click', () => { state.sizeMode = 'zoom'; renderSizeComparison(); });
+  compareTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.compareTab = btn.dataset.compare;
+      playStarChime(state.compareTab === 'size' ? 523.25 : state.compareTab === 'bright' ? 659.25 : 783.99);
+      renderSizeComparison();
+    });
+  });
+
+  compareSubBtnA.addEventListener('click', () => {
+    if (state.compareTab === 'size') state.sizeMode = 'all';
+    else if (state.compareTab === 'bright') state.brightMode = 'sky';
+    else state.tempMode = 'all';
+    renderSizeComparison();
+  });
+
+  compareSubBtnB.addEventListener('click', () => {
+    if (state.compareTab === 'size') state.sizeMode = 'zoom';
+    else if (state.compareTab === 'bright') state.brightMode = 'power';
+    else state.tempMode = 'zoom';
+    renderSizeComparison();
+  });
+
+  document.querySelectorAll('[data-open-compare]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.compareTab = btn.dataset.openCompare;
+      playStarChime(659.25);
+      openModal('size');
+    });
+  });
 
   scaleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
